@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Review cut points{% endblock %}
+{% block content %}
+<h1>Review go/back cut points — round {{ round }}</h1>
+{% if not cuts.confident %}
+<p class="error">Low confidence — the detector couldn't find a clear go/turn/back pattern in this
+   clip. The values below are just a rough fallback guess; check them carefully against the plot
+   before confirming.</p>
+{% endif %}
+<p>Frame numbers below mark where the walking-away segment ("go") ends and the walking-back segment
+   ("back") begins. Adjust them if they don't line up with the plot, then confirm to cut the
+   videos — nothing is cut until you confirm.</p>
+<div class="image-select-wrap">
+  <img src="/sessions/{{ session.id }}/rounds/{{ round }}/trim/preview_image" alt="Detected cut points plot">
+</div>
+<form method="post" action="/sessions/{{ session.id }}/rounds/{{ round }}/trim/confirm" class="form">
+  <label>Walk start (end of standing-up, start of "go")
+    <input type="number" name="walk_start" value="{{ cuts.walk_start }}" min="0" required>
+  </label>
+  <label>Turn (end of "go", start of "back")
+    <input type="number" name="turn" value="{{ cuts.turn }}" min="0" required>
+  </label>
+  <label>Walk end (end of "back", start of sitting-down)
+    <input type="number" name="walk_end" value="{{ cuts.walk_end }}" min="0" required>
+  </label>
+  <p class="muted">{{ cuts.fps }} fps</p>
+  <button type="submit" class="button">Confirm &amp; cut videos</button>
+</form>
+{% endblock %}

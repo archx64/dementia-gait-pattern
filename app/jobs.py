@@ -12,6 +12,7 @@ were ever imported in-process instead.
 import asyncio
 import datetime
 import glob
+import json
 import os
 
 import yaml
@@ -24,6 +25,8 @@ MODULE_FOR_JOB_TYPE = {
     "calibration": "src.calibrate_multiview",
     "pose_preview": "src.pose_estimation",
     "pose_estimation": "src.pose_estimation",
+    "tug_trim_preview": "src.video_autotrim",
+    "tug_trim": "src.video_autotrim",
 }
 
 _queue = asyncio.Queue()
@@ -33,9 +36,13 @@ def enqueue(job_id: int):
     _queue.put_nowait(job_id)
 
 
-def _write_session_yaml(cs, round_):
+def _write_session_yaml(cs, round_, variant=None):
     cfg = {
-        "subject_name": cs.subject_name,
+        # None/"tug" keeps today's plain subject_name/input_dir -- only a
+        # _tug session's "go"/"back" variant redirects to the sibling clip
+        # and a suffixed subject_name, so their output never collides with
+        # the session's own (unsuffixed) tug output.
+        "subject_name": pp.variant_subject_name(cs.subject_name, variant),
         "day": cs.day,
         "month": cs.month,
         "p_no": cs.p_no,
@@ -44,9 +51,8 @@ def _write_session_yaml(cs, round_):
         # and IMAGES_DIR don't depend on round), so calibration jobs pass
         # round_=1 as a harmless placeholder.
         "round": round_,
-        "total_rounds": cs.total_rounds,
         "camera_count": cs.camera_count,
-        "input_dir": cs.input_dir,
+        "input_dir": pp.variant_input_dir(cs.input_dir, variant),
         "output_dir": cs.output_dir,
         "alignment_method": cs.alignment_method,
     }
@@ -59,9 +65,21 @@ def _expected_output_exists(job, cs) -> bool:
         pattern = pp.calibration_file_glob(cs.input_dir, cs.camera_count, cs.day, cs.month)
         return bool(glob.glob(os.path.join(WORKSPACE_DIR, pattern)))
     if job.job_type == "pose_estimation":
-        path = pp.skeleton_csv_path(cs.output_dir, cs.day, cs.month, cs.subject_name, cs.p_no, job.round)
+        subject = pp.variant_subject_name(cs.subject_name, job.variant)
+        path = pp.skeleton_csv_path(cs.output_dir, cs.day, cs.month, subject, cs.p_no, job.round)
         return os.path.exists(os.path.join(WORKSPACE_DIR, path))
-    # pose_preview's output is checked directly by the preview route.
+    if job.job_type == "tug_trim":
+        go_dir = pp.sibling_input_dir(cs.input_dir, "_go")
+        back_dir = pp.sibling_input_dir(cs.input_dir, "_back")
+        return all(
+            os.path.exists(
+                os.path.join(WORKSPACE_DIR, pp.video_path(d, cs.day, cs.month, cs.p_no, job.round, cam))
+            )
+            for d in (go_dir, back_dir)
+            for cam in range(1, cs.camera_count + 1)
+        )
+    # pose_preview's and tug_trim_preview's output is checked directly by
+    # their respective review routes.
     return True
 
 
@@ -75,16 +93,26 @@ async def _run_job(job_id: int):
         job.started_at = datetime.datetime.utcnow()
         db.commit()
 
-        _write_session_yaml(cs, job.round if job.round is not None else 1)
+        _write_session_yaml(cs, job.round if job.round is not None else 1, job.variant)
 
         env = os.environ.copy()
         env["PYTHONPATH"] = REPO_ROOT
         env["HEADLESS"] = "1"
         env["SESSION_YAML_PATH"] = SESSION_YAML_PATH
-        if job.job_type == "pose_preview":
+        if job.job_type in ("pose_preview", "tug_trim_preview"):
             env["PREVIEW_ONLY"] = "1"
-        if job.job_type == "pose_estimation" and job.target_person_idx is not None:
+        if job.job_type in ("pose_estimation", "tug_trim_preview") and job.target_person_idx is not None:
             env["PRESET_TARGET_IDX"] = str(job.target_person_idx)
+        if job.job_type == "tug_trim":
+            # Written by app/routes/trim.py's confirm route right after
+            # creating this job -- the (possibly user-adjusted) cut points
+            # from the review step, same log-file-sibling-JSON pattern as
+            # pose_preview's bboxes.json.
+            cuts_path = os.path.join(JOB_LOGS_DIR, f"job_{job_id}_cuts.json")
+            if os.path.exists(cuts_path):
+                with open(cuts_path) as f:
+                    c = json.load(f)
+                env["PRESET_CUTS"] = f"{c['walk_start']},{c['turn']},{c['walk_end']}"
 
         log_path = os.path.join(JOB_LOGS_DIR, f"job_{job_id}.log")
         job.log_path = log_path

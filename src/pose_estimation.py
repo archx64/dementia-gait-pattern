@@ -16,6 +16,7 @@ from src.utils_floor_align import (
     OUTPUT_CSV,
     CALIBRATION_FILE,
     FPS_ANALYSIS,
+    K_SCALE,
     SKELETON_SMOOTHING,
     INTERPOLATE_MISSING,
     ALIGNMENT_METHOD,
@@ -129,7 +130,9 @@ def main():
         return False
 
     try:
-        triangulator = MultiviewTriangulator(CALIBRATION_FILE, VIDEO_PATHS)
+        triangulator = MultiviewTriangulator(CALIBRATION_FILE, VIDEO_PATHS, k_scale=K_SCALE)
+        if K_SCALE != 1.0:
+            print(INFO + f"Intrinsics K scaled by k_scale={K_SCALE} (session.yaml)")
     except Exception as exc:
         print(ERROR + f"Could not load calibration file {CALIBRATION_FILE}: {exc}")
         return False

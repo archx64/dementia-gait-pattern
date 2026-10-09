@@ -128,23 +128,29 @@ def download_adhoc_prediction(result_id: UUID):
 
 
 @router.post("/sessions/{session_id}/rounds/{round}/predict")
-def predict_gait(request: Request, session_id: int, round: int, model_id: int = Form(...)):
+def predict_gait(
+    request: Request, session_id: int, round: int, model_id: int = Form(...), variant: str = Form(None)
+):
+    """variant is None for an ordinary session's own clip, or "go"/"back"
+    for one of a _tug session's three pose-estimation variants -- see
+    app/pipeline_paths.py's variant_subject_name."""
     db = SessionLocal()
     try:
         cs = db.get(CaptureSession, session_id)
         gm = db.get(GaitModel, model_id)
+        clip_subject = pp.variant_subject_name(cs.subject_name, variant)
         skeleton_csv = os.path.join(
             WORKSPACE_DIR,
-            pp.skeleton_csv_path(cs.output_dir, cs.day, cs.month, cs.subject_name, cs.p_no, round),
+            pp.skeleton_csv_path(cs.output_dir, cs.day, cs.month, clip_subject, cs.p_no, round),
         )
         result = predict_from_skeleton_csv(gm.stored_path, skeleton_csv)
-        subject = f"{cs.p_no}_{cs.subject_name}"
+        subject = f"{cs.p_no}_{clip_subject}"
         df = to_long_format(subject, result)
 
         out_dir = os.path.join(WORKSPACE_DIR, cs.output_dir, "gait")
         os.makedirs(out_dir, exist_ok=True)
         out_path = os.path.join(
-            out_dir, f"{cs.day:02d}-{cs.month:02d}_{cs.subject_name}_p{cs.p_no}_r{round}_gait.csv"
+            out_dir, f"{cs.day:02d}-{cs.month:02d}_{clip_subject}_p{cs.p_no}_r{round}_gait.csv"
         )
         df.to_csv(out_path, index=False)
 

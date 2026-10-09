@@ -1,0 +1,291 @@
+idx,subject,round,trial,skeleton_path,vicon_path,n_frames
+0,11_Puk,2,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Fast2.csv,94
+1,10_Ja,4,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast5.csv,75
+2,07_Joe,17,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Com Dual2.csv,143
+3,10_Ja,10,Com_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com Dual6.csv,84
+4,05_Fom,13,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com Dual2.csv,105
+5,04_Parn,15,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Fast Dual5.csv,78
+6,03_Fix,20,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast Dual2.csv,104
+7,13_Bew,4,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Com Dual4.csv,120
+8,04_Parn,20,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Fast4.csv,75
+9,02_Fame,16,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast Dual1.csv,75
+10,11_Puk,1,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Fast1.csv,93
+11,03_Fix,8,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com2.csv,123
+12,11_Puk,12,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com1.csv,125
+13,07_Joe,4,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Com4.csv,118
+14,10_Ja,17,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast Dual2.csv,97
+15,14_Fium,2,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com Dual2.csv,131
+16,12_Nut,15,Com6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com6.csv,106
+17,14_Fium,17,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast Dual2.csv,90
+18,07_Joe,12,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Fast Dual2.csv,136
+19,02_Fame,20,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast Dual5.csv,84
+20,10_Ja,5,Fast6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast6.csv,147
+21,06_Chertchai,13,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com2.csv,112
+22,03_Fix,18,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast5.csv,90
+23,08_Wanna,14,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast Dual4.csv,137
+24,03_Fix,2,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com Dual2.csv,122
+25,13_Bew,19,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast Dual5.csv,83
+26,04_Parn,13,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Fast Dual3.csv,81
+27,12_Nut,6,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Fast1.csv,85
+28,04_Parn,8,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com Dual3.csv,98
+29,15_Song,1,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast1.csv,91
+30,06_Chertchai,12,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com1.csv,105
+31,02_Fame,19,Fast_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast Dual6.csv,84
+32,10_Ja,19,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast Dual4.csv,93
+33,01_Takk,3,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast Dual3.csv,76
+34,13_Bew,9,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Com4.csv,98
+35,07_Joe,3,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Com3.csv,115
+36,06_Chertchai,2,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com Dual2.csv,103
+37,10_Ja,16,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast Dual1.csv,99
+38,03_Fix,14,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast1.csv,85
+39,01_Takk,2,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast Dual2.csv,79
+40,10_Ja,14,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com4.csv,108
+41,08_Wanna,1,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com1.csv,123
+42,10_Ja,6,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com Dual3.csv,112
+43,12_Nut,7,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Fast2.csv,92
+44,02_Fame,3,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast3.csv,76
+45,13_Bew,6,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Com1.csv,113
+46,12_Nut,19,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Fast Dual4.csv,99
+47,12_Nut,14,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com4.csv,113
+48,03_Fix,22,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r22.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast Dual4.csv,88
+49,13_Bew,15,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast5.csv,77
+50,09_Pope,16,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast1.csv,93
+51,08_Wanna,6,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com Dual1.csv,177
+52,07_Joe,6,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Fast1.csv,88
+53,14_Fium,4,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com Dual4.csv,129
+54,09_Pope,10,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com5.csv,110
+55,15_Song,14,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Com Dual4.csv,131
+56,07_Joe,8,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Fast3.csv,100
+57,11_Puk,19,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Fast Dual3.csv,105
+58,06_Chertchai,4,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com Dual4.csv,123
+59,03_Fix,23,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r23.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast Dual5.csv,96
+60,09_Pope,1,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com Dual1.csv,175
+61,11_Puk,20,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Fast Dual4.csv,105
+62,04_Parn,17,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Fast1.csv,77
+63,12_Nut,5,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com Dual5.csv,155
+64,09_Pope,5,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com Dual5.csv,139
+65,14_Fium,12,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast2.csv,82
+66,06_Chertchai,19,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Fast3.csv,114
+67,15_Song,19,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast Dual5.csv,96
+68,01_Takk,15,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com Dual5.csv,92
+69,05_Fom,2,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast Dual2.csv,96
+70,03_Fix,13,Com7,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com7.csv,127
+71,01_Takk,12,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com Dual2.csv,94
+72,14_Fium,16,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast Dual1.csv,88
+73,10_Ja,1,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast1.csv,76
+74,01_Takk,6,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast1.csv,67
+75,07_Joe,16,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Com Dual1.csv,141
+76,03_Fix,7,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com1.csv,113
+77,07_Joe,18,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Com Dual3.csv,146
+78,02_Fame,18,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast Dual4.csv,81
+79,02_Fame,6,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com1.csv,92
+80,05_Fom,10,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com4.csv,91
+81,11_Puk,6,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com Dual1.csv,138
+82,03_Fix,17,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast4.csv,95
+83,07_Joe,10,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Fast5.csv,98
+84,07_Joe,13,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Fast Dual3.csv,151
+85,02_Fame,14,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com Dual4.csv,88
+86,09_Pope,12,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast Dual3.csv,87
+87,09_Pope,18,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast5.csv,90
+88,01_Takk,14,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com Dual4.csv,88
+89,14_Fium,9,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com4.csv,109
+90,12_Nut,1,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com Dual1.csv,90
+91,04_Parn,19,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Fast3.csv,80
+92,15_Song,10,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Com5.csv,114
+93,05_Fom,14,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com Dual3.csv,96
+94,10_Ja,18,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast Dual3.csv,96
+95,12_Nut,2,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com Dual2.csv,150
+96,05_Fom,17,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast1.csv,91
+97,15_Song,5,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast5.csv,81
+98,03_Fix,5,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com Dual5.csv,103
+99,15_Song,6,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Com1.csv,108
+100,15_Song,4,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast4.csv,90
+101,04_Parn,11,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Fast Dual1.csv,82
+102,03_Fix,15,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast2.csv,87
+103,08_Wanna,15,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast Dual5.csv,132
+104,12_Nut,16,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Fast Dual1.csv,106
+105,01_Takk,8,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast3.csv,74
+106,03_Fix,3,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com Dual3.csv,114
+107,08_Wanna,8,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com Dual3.csv,142
+108,14_Fium,1,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com Dual1.csv,132
+109,07_Joe,7,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Fast2.csv,101
+110,03_Fix,6,Com_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com Dual6.csv,107
+111,01_Takk,4,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast Dual4.csv,79
+112,03_Fix,4,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com Dual4.csv,109
+113,13_Bew,8,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Com3.csv,102
+114,15_Song,7,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Com2.csv,114
+115,02_Fame,12,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com Dual2.csv,94
+116,15_Song,3,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast3.csv,85
+117,07_Joe,15,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Fast Dual5.csv,132
+118,01_Takk,18,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com3.csv,98
+119,08_Wanna,7,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com Dual2.csv,160
+120,05_Fom,7,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com1.csv,104
+121,04_Parn,10,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com Dual5.csv,98
+122,15_Song,15,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Com Dual5.csv,111
+123,02_Fame,13,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com Dual3.csv,102
+124,05_Fom,16,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com Dual5.csv,94
+125,01_Takk,10,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast5.csv,69
+126,11_Puk,10,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com Dual5.csv,145
+127,12_Nut,12,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com2.csv,107
+128,06_Chertchai,20,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Fast4.csv,88
+129,09_Pope,14,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast Dual5.csv,89
+130,05_Fom,8,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com2.csv,100
+131,09_Pope,6,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com1.csv,124
+132,05_Fom,9,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com3.csv,107
+133,03_Fix,19,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast Dual1.csv,86
+134,12_Nut,13,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com3.csv,112
+135,13_Bew,5,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Com Dual5.csv,118
+136,03_Fix,10,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com4.csv,130
+137,13_Bew,2,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Com Dual2.csv,128
+138,06_Chertchai,1,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com Dual1.csv,104
+139,15_Song,8,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Com3.csv,115
+140,08_Wanna,17,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast2.csv,147
+141,04_Parn,4,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com4.csv,100
+142,10_Ja,12,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com2.csv,109
+143,10_Ja,13,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com3.csv,108
+144,04_Parn,7,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com Dual2.csv,97
+145,11_Puk,4,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Fast4.csv,91
+146,14_Fium,10,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com5.csv,109
+147,10_Ja,8,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com Dual5.csv,128
+148,13_Bew,11,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast1.csv,74
+149,08_Wanna,16,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast1.csv,146
+150,08_Wanna,11,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast Dual1.csv,139
+151,11_Puk,17,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Fast Dual1.csv,117
+152,14_Fium,7,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com2.csv,113
+153,04_Parn,6,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com Dual1.csv,97
+154,14_Fium,8,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com3.csv,112
+155,01_Takk,19,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com4.csv,94
+156,04_Parn,18,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Fast2.csv,80
+157,10_Ja,3,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast4.csv,76
+158,07_Joe,11,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Fast Dual1.csv,123
+159,11_Puk,9,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com Dual4.csv,179
+160,15_Song,13,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Com Dual3.csv,126
+161,15_Song,9,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Com4.csv,111
+162,10_Ja,7,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com Dual4.csv,139
+163,08_Wanna,10,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com Dual5.csv,164
+164,14_Fium,15,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast5.csv,81
+165,14_Fium,6,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com1.csv,112
+166,15_Song,17,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast Dual2.csv,92
+167,04_Parn,3,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com3.csv,101
+168,05_Fom,4,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast Dual4.csv,97
+169,15_Song,16,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast Dual1.csv,105
+170,05_Fom,11,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com5.csv,99
+171,15_Song,18,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast Dual3.csv,89
+172,13_Bew,18,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast Dual4.csv,81
+173,08_Wanna,3,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com3.csv,102
+174,15_Song,12,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Com Dual2.csv,148
+175,10_Ja,20,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast Dual5.csv,95
+176,10_Ja,2,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Fast2.csv,72
+177,09_Pope,19,Fast6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast6.csv,91
+178,09_Pope,20,Fast8,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast8.csv,91
+179,14_Fium,19,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast Dual4.csv,86
+180,13_Bew,14,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast4.csv,76
+181,15_Song,2,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast2.csv,93
+182,05_Fom,15,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com Dual4.csv,105
+183,02_Fame,2,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast2.csv,74
+184,08_Wanna,9,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com Dual4.csv,140
+185,01_Takk,1,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast Dual1.csv,84
+186,02_Fame,15,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com Dual5.csv,90
+187,05_Fom,22,Fast6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r22.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast6.csv,87
+188,09_Pope,15,Fast_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast Dual6.csv,88
+189,06_Chertchai,6,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Fast Dual1.csv,120
+190,13_Bew,17,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast Dual3.csv,82
+191,09_Pope,11,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast Dual2.csv,71
+192,01_Takk,9,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast4.csv,72
+193,01_Takk,13,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com Dual3.csv,94
+194,09_Pope,3,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com Dual3.csv,155
+195,13_Bew,10,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Com5.csv,98
+196,13_Bew,16,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast Dual1.csv,80
+197,02_Fame,7,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com2.csv,87
+198,09_Pope,4,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com Dual4.csv,147
+199,12_Nut,8,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Fast3.csv,89
+200,09_Pope,13,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast Dual4.csv,92
+201,05_Fom,18,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast2.csv,85
+202,14_Fium,5,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com Dual5.csv,125
+203,01_Takk,17,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com2.csv,92
+204,09_Pope,7,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com2.csv,122
+205,13_Bew,7,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Com2.csv,118
+206,11_Puk,8,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com Dual3.csv,149
+207,04_Parn,9,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com Dual4.csv,99
+208,13_Bew,12,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast2.csv,76
+209,09_Pope,2,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com Dual2.csv,165
+210,02_Fame,17,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast Dual2.csv,69
+211,05_Fom,12,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Com Dual1.csv,94
+212,02_Fame,1,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast1.csv,75
+213,11_Puk,16,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com5.csv,114
+214,08_Wanna,20,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast5.csv,147
+215,03_Fix,16,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast3.csv,83
+216,10_Ja,15,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com5.csv,109
+217,04_Parn,5,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com5.csv,100
+218,10_Ja,5,Com_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com Dual2.csv,147
+219,11_Puk,11,Com_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com Dual6.csv,140
+220,07_Joe,5,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Com5.csv,115
+221,09_Pope,17,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Fast4.csv,88
+222,12_Nut,10,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Fast5.csv,83
+223,05_Fom,3,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast Dual3.csv,96
+224,09_Pope,8,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com3.csv,117
+225,01_Takk,5,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast Dual5.csv,76
+226,06_Chertchai,5,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com Dual5.csv,111
+227,03_Fix,21,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r21.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Fast Dual3.csv,88
+228,12_Nut,4,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com Dual4.csv,134
+229,02_Fame,10,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r10.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com5.csv,100
+230,06_Chertchai,11,Fast_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Fast Dual6.csv,135
+231,06_Chertchai,8,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Fast Dual3.csv,115
+232,13_Bew,20,Fast_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast Dual6.csv,84
+233,12_Nut,18,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Fast Dual3.csv,105
+234,07_Joe,20,Com_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Com Dual5.csv,146
+235,08_Wanna,4,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com4.csv,109
+236,06_Chertchai,7,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Fast Dual2.csv,143
+237,04_Parn,2,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com2.csv,106
+238,04_Parn,1,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Com1.csv,100
+239,09_Pope,9,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_09-Pope_p4_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/09 Pope Com4.csv,114
+240,03_Fix,9,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/031-03_03-Fix_p14_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/03 Fix Com3.csv,113
+241,11_Puk,13,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com2.csv,114
+242,08_Wanna,12,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r12.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast Dual2.csv,144
+243,05_Fom,20,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast4.csv,86
+244,13_Bew,1,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Com Dual1.csv,123
+245,04_Parn,14,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Fast Dual4.csv,77
+246,12_Nut,11,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com1.csv,111
+247,02_Fame,4,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r4.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast4.csv,75
+248,14_Fium,13,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast3.csv,80
+249,10_Ja,11,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_10-Ja_p5_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/10 Ja Com1.csv,106
+250,01_Takk,11,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com Dual1.csv,96
+251,11_Puk,18,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Fast Dual2.csv,104
+252,08_Wanna,19,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast4.csv,137
+253,11_Puk,5,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Fast5.csv,89
+254,14_Fium,14,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast4.csv,83
+255,07_Joe,14,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Fast Dual4.csv,138
+256,11_Puk,14,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com3.csv,118
+257,01_Takk,16,Com1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com1.csv,98
+258,15_Song,20,Fast_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_15_Song_p10_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/15 Song Fast Dual6.csv,102
+259,06_Chertchai,16,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com5.csv,105
+260,06_Chertchai,9,Fast_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Fast Dual4.csv,126
+261,12_Nut,17,Fast_Dual2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Fast Dual2.csv,94
+262,05_Fom,19,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast3.csv,87
+263,08_Wanna,2,Com2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r2.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com2.csv,107
+264,07_Joe,19,Com_Dual4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/01-04_07-Joe_p2_r19.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/07 Joe Com Dual4.csv,140
+265,11_Puk,3,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Fast3.csv,89
+266,14_Fium,11,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast1.csv,80
+267,12_Nut,9,Fast4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Fast4.csv,88
+268,08_Wanna,13,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast Dual3.csv,137
+269,14_Fium,20,Fast_Dual5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast Dual5.csv,84
+270,13_Bew,13,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_13_Bew_p8_r13.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/13 Bew Fast3.csv,76
+271,08_Wanna,18,Fast3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Fast3.csv,158
+272,01_Takk,20,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r20.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Com5.csv,93
+273,02_Fame,5,Fast5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Fast5.csv,76
+274,06_Chertchai,14,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r14.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com3.csv,107
+275,11_Puk,15,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_11_Puk_p6_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/11 Puk Com4.csv,116
+276,08_Wanna,5,Com5,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_08-Wanna_p3_r5.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/08 Wanna Com5.csv,108
+277,04_Parn,16,Fast_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_04-Parn_p15_r16.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/04 Parn Fast Dual6.csv,81
+278,12_Nut,3,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_12-Nut_p7_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/12 Nut Com Dual3.csv,134
+279,02_Fame,8,Com3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r8.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com3.csv,96
+280,14_Fium,3,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Com Dual3.csv,125
+281,02_Fame,11,Com_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r11.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com Dual1.csv,101
+282,06_Chertchai,17,Fast1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r17.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Fast1.csv,88
+283,14_Fium,18,Fast_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_14-Fium_p9_r18.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/14 Fium Fast Dual3.csv,89
+284,01_Takk,7,Fast2,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_01_Takk_p12_r7.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/01 Takk Fast2.csv,74
+285,05_Fom,6,Fast_Dual6,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r6.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast Dual6.csv,99
+286,06_Chertchai,3,Com_Dual3,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r3.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com Dual3.csv,116
+287,05_Fom,1,Fast_Dual1,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_05-Fom_p16_r1.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/05 Fom Fast Dual1.csv,95
+288,02_Fame,9,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/31-3_02_Fame_p13_r9.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/02 Fame Com4.csv,96
+289,06_Chertchai,15,Com4,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/skeleton/1-4_06-Chertchai_p1_r15.csv,/home/aicenter/Dev/dementia-gait-pattern/output_mahidol/vicon/06 Chertchai Com4.csv,101

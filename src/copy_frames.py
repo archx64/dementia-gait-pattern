@@ -1,40 +1,15 @@
 import os, shutil, re
-from src.utils_floor_align import MONTH, DAY
+# from src.utils_floor_align import MONTH, DAY
+from pathlib import Path
 
-# cam1_frozen_start_and_end = (20689, 20786)
-# cam2_avoid_frozen_part1_and_part2 = (20693, 20838)
-# cam1_avoid_start_and_end = (20689, 20838)
-
-# cam2_frozen_start_and_end = (47745, 47890)
-# cam1_avoid_frozen_part1_and_part2 = (47741, 47838)
-# cam2_avoid_start_and_end = (47741, 47890)
-
-
-# STARTING_FRAME =  19770
-# CAMERA = 1
-
-# STARTING_FRAME =  46823
-# CAMERA = 2
-
-# STARTING_FRAME =  20853
-# CAMERA = 1
-
-STARTING_FRAME = 1487
+STARTING_FRAME = 4762
 CAMERA = 1
 
-# PARENT_DIRECTORY = "/home/aicenter/Dev/dementia-gait-pattern/calibration_mahidol"        
+PARENT_DIRECTORY = os.path.join(Path.home(), 'Pictures')
+SOURCE_DIRECTORY = os.path.join(PARENT_DIRECTORY, 'calibration_intrinsics_05_10_hikvision')
+DESTINATION_DIRECTORY = os.path.join(PARENT_DIRECTORY, 'selected_hikvision')
 
-# SOURCE_DIRECTORY = os.path.join(PARENT_DIRECTORY, f"all_frames_31_03/cam{CAMERA}")
-# DESTINATION_DIRECTORY = os.path.join(PARENT_DIRECTORY, f"selected_frames_31_03/cam{CAMERA}")
-
-PARENT_DIRECTORY = "/home/aicenter/Dev/dementia-gait-pattern/calibration_phramongkut"
-SOURCE_DIRECTORY = os.path.join(PARENT_DIRECTORY, f"all_frames_{DAY:02d}_{MONTH:02d}/cam{CAMERA}")
-DESTINATION_DIRECTORY = os.path.join(PARENT_DIRECTORY, f"selected_frames_{DAY:02d}_{MONTH:02d}/cam{CAMERA}")
-
-# SOURCE_DIRECTORY = os.path.join(PARENT_DIRECTORY, f"all_frames_{DAY:02d}_{MONTH:02d}_part2/cam{CAMERA}")
-# DESTINATION_DIRECTORY = os.path.join(PARENT_DIRECTORY, f"selected_frames_{DAY:02d}_{MONTH:02d}_part2/cam{CAMERA}")
-
-def copy_selected_frames(source_dir, dest_dir, start_frame, fps=25, middle_offset=12):
+def copy_selected_frames(source_dir, dest_dir, start_frame, fps=20, middle_offset=10):
     # Create the destination directory if it doesn't already exist
     os.makedirs(dest_dir, exist_ok=True)
 
@@ -47,7 +22,9 @@ def copy_selected_frames(source_dir, dest_dir, start_frame, fps=25, middle_offse
     # Create a dictionary mapping the integer frame number to its actual filename
     # Example: {30650: "30650.png", 30651: "30651.png"}
     frames_dict = dict()
+
     frames_dict = {}
+
     for f in files: 
         match = frame_pattern.search(f)
         if match:
@@ -97,8 +74,8 @@ def main():
         source_dir=SOURCE_DIRECTORY, 
         dest_dir=DESTINATION_DIRECTORY, 
         start_frame=STARTING_FRAME, 
-        fps=12, 
-        middle_offset=6
+        fps=100, 
+        middle_offset=50
     )
 
 if __name__ == "__main__":

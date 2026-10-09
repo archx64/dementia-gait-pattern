@@ -1,0 +1,48 @@
+[
+    {
+        "name": "cam1",
+        "path": "calibration_3_cam_21_07/cam1/*.jpg",
+        "is_reference": true
+    },
+    {
+        "name": "cam2",
+        "path": "calibration_3_cam_21_07/cam2/*.jpg",
+        "is_reference": false
+    },
+    {
+        "name": "cam3",
+        "path": "calibration_3_cam_21_07/cam3/*.jpg",
+        "is_reference": false
+    }
+]
+[cam1] Scanning calibration_3_cam_21_07/cam1/*.jpg...
+[cam1] Found 54 valid frames. Resolution: (1920, 1080)
+[cam2] Scanning calibration_3_cam_21_07/cam2/*.jpg...
+[cam2] Found 54 valid frames. Resolution: (1920, 1080)
+[cam3] Scanning calibration_3_cam_21_07/cam3/*.jpg...
+[cam3] Found 54 valid frames. Resolution: (1920, 1080)
+
+phase1: intrinsic calibration
+solving intrinsics for cam1
+RMSE: 0.2856
+solving intrinsics for cam2
+RMSE: 0.2822
+solving intrinsics for cam3
+RMSE: 0.2740
+
+phase 2: extrinsic stereo calibration
+syncing cam1 <-> cam2 ...
+using 54 common frames
+solving stereo geometry...
+stereo rmse: 0.5450
+pos: [[ 1.47008289 -0.04410755  0.33890994]]
+syncing cam1 <-> cam3 ...
+using 54 common frames
+solving stereo geometry...
+stereo rmse: 0.7659
+pos: [[-1.42014756 -0.00337874  0.41970534]]
+
+ phase 3: floor alignment
+No 'floor.jpg' found in cam1 folder. Skipping floor alignment.
+
+saved all parameters to synchronized_meeting_tug/multicam_calibration_3_A0_21_07.npz

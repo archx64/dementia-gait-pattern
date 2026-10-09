@@ -1,3 +1,4 @@
+import time
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -103,6 +104,26 @@ def update(frame_idx, data, scat, lines, title_text):
     title_text.set_text(f"Frame: {frame_idx}")
     return scat, lines, title_text
 
+def wall_clock_frames(n_frames, fps):
+    """
+    Yields frame indices paced by wall-clock time instead of one index per
+    callback. This 3D animation's per-frame draw cost (~50ms on typical
+    hardware) exceeds the ~40ms budget FPS_ANALYSIS=25 implies, so advancing
+    by exactly 1 frame per callback silently stretches total playback well
+    past the source video's real duration (386 frames measured at ~20s
+    instead of the true 15.44s). Recomputing the current frame from elapsed
+    time keeps total playback duration locked to real time, skipping frames
+    when rendering falls behind -- the same tradeoff any video player makes
+    when it can't hit every frame.
+    """
+    while True:
+        t_start = time.perf_counter()
+        while True:
+            idx = int((time.perf_counter() - t_start) * fps)
+            if idx >= n_frames:
+                break
+            yield idx
+
 def main():
     if not os.path.exists(OUTPUT_CSV):
         print(f"Error: File {OUTPUT_CSV} not found.")
@@ -138,13 +159,13 @@ def main():
 
     # create animation
     anim = FuncAnimation(
-        fig, 
-        update, 
-        frames=n_frames, 
+        fig,
+        update,
+        frames=wall_clock_frames(n_frames, FPS_ANALYSIS),
         fargs=(data, scat, lines, title_text),
         interval=FRAME_INTERVAL,
         blit=False,
-        repeat=True
+        cache_frame_data=False,
     )
     
     plt.show()

@@ -6,23 +6,49 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /srv
 
-COPY requirements.txt requirements-web.txt ./
-RUN pip install --no-cache-dir -r requirements.txt -r requirements-web.txt
+# COPY requirements.txt requirements-web.txt ./
+
+RUN <<EOF
+pip install --no-cache-dir torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2 --index-url https://download.pytorch.org/whl/cu121
+pip install --no-cache-dir mmcv==2.1.0 -f https://download.openmmlab.com/mmcv/dist/cu121/torch2.1/index.html
+
+pip install --no-cache-dir 'opencv-contrib-python==4.12.0.88'
+pip install --no-cache-dir wheel tabulate pandas matplotlib scipy colorama
+
+pip install --no-cache-dir git+https://github.com/mattloper/chumpy.git --no-build-isolation
+
+# mmpose's runtime.txt lists `torchvision` with no version pin, and this
+# install doesn't use the cu121 index -- left alone, pip resolves the latest
+# torchvision from plain PyPI (e.g. 0.29.0), which demands torch==2.14.0 and
+# silently upgrades away the pinned torch==2.1.2+cu121 from above. That
+# breaks mmcv==2.1.0 at runtime (its compiled CUDA extensions are linked
+# against torch 2.1.2's ABI, not 2.14's) even though pip itself reports
+# success. Re-stating the already-installed pins here keeps the resolver
+# from touching them.
+pip install --no-cache-dir 'mmpose==1.3.2' 'mmdet==3.2.0' 'torch==2.1.2' 'torchvision==0.16.2'
+pip install --no-cache-dir fastapi uvicorn[standard] jinja2 python-multipart sqlalchemy aiofiles
+
+# Everything above (opencv-contrib-python, and xtcocotools/pycocotools pulled
+# in as mmpose's own dependencies) resolves against numpy>=2 on its own --
+# their prebuilt wheels are compiled against numpy 2.x's (96-byte) dtype
+# struct layout. torch==2.1.2 needs numpy<2's C-API instead, so pin numpy
+# down now, LAST. But merely downgrading numpy here doesn't recompile
+# xtcocotools/pycocotools' already-installed .so files -- they still expect
+# the 96-byte layout, and importing them against the now-downgraded numpy<2
+# (88-byte layout) raises "ValueError: numpy.dtype size changed ... Expected
+# 96 ... got 88". Force both to rebuild from source against numpy<2 right
+# after the pin, with build isolation off so they compile against the numpy
+# actually installed here instead of resolving their own isolated build-time
+# numpy.
+pip install --no-cache-dir 'numpy<2' 'setuptools<82'
+pip install --no-cache-dir --force-reinstall --no-deps --no-build-isolation \
+        --no-binary xtcocotools,pycocotools xtcocotools==1.14.3 pycocotools==2.0.10
+EOF
+
+# RUN pip install --no-cache-dir -r requirements.txt -r requirements-web.txt
 # If mmcv/mmdet/mmpose fail to resolve via plain pip (they sometimes need
 # OpenMMLab's own wheel index), use instead:
 #   pip install openmim && mim install mmengine "mmcv==2.1.0" "mmdet==3.2.0" "mmpose==1.3.2"
-
-# xtcocotools/pycocotools ship prebuilt wheels whose compiled C extension was
-# built against a numpy ABI older than numpy==2.2.6 (pinned above) -- importing
-# them then raises "numpy.dtype size changed, may indicate binary
-# incompatibility" (PyArray_Descr's layout changed in numpy 2.0). The same
-# pinned versions work fine outside Docker because that environment's
-# xtcocotools/pycocotools happened to get built against the numpy already
-# present there. Force both to rebuild from source here, with build isolation
-# off so they compile against numpy==2.2.6 (already installed above) instead
-# of resolving their own isolated build-time numpy.
-RUN pip install --no-cache-dir --force-reinstall --no-deps --no-build-isolation \
-        --no-binary xtcocotools,pycocotools xtcocotools==1.14.3 pycocotools==2.0.10
 
 COPY src/ src/
 COPY app/ app/

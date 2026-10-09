@@ -1,3 +1,5 @@
+import argparse
+
 from matplotlib import pyplot as plt
 import numpy as np
 from src.utils_floor_align import ERROR, INFO, WARNING, CALIBRATION_FILE
@@ -17,12 +19,12 @@ def plot_camera(ax, R, T, color, label, scale=0.25):
     world_pts = (R_inv @ local_pts) + pos
     pts = world_pts.T
 
-    # --- THE FIX: SWAP AXES FOR MATPLOTLIB ---
-    # OpenCV: X=Right, Y=Down, Z=Forward
-    # Matplotlib: X=Right, Y=Forward (OpenCV Z), Z=Up (-OpenCV Y)
+    # World frame is X=Right, Y=Down, Z=Forward (calibrate_multiview.py and
+    # charuco_calibration.py both write this). Matplotlib: X=Right, Y=Forward, Z=Up.
     px = pts[:, 0]
-    py = pts[:, 2] 
-    pz = -pts[:, 1] 
+    py = pts[:, 2]
+    pz = -pts[:, 1]
+    swapped_pos = np.array([pos[0, 0], pos[2, 0], -pos[1, 0]])
 
     # Plot lines from tip to base
     for i in range(1, 5):
@@ -39,14 +41,14 @@ def plot_camera(ax, R, T, color, label, scale=0.25):
 
     # Text label
     ax.text(px[0], py[0], pz[0], label, color="black")
-    
-    # Return swapped position for bounding box calculations
-    return np.array([pos[0, 0], pos[2, 0], -pos[1, 0]])
+
+    # Return position (in the same axes the pyramid was plotted in) for bounding box calculations
+    return swapped_pos
 
 
-def visualize_multicam():
+def visualize_multicam(calibration_file=CALIBRATION_FILE):
     try:
-        data = np.load(CALIBRATION_FILE)
+        data = np.load(calibration_file)
     except Exception as e:
         print(ERROR + f"file not found or could not be loaded: {e}")
         return
@@ -124,5 +126,15 @@ def visualize_multicam():
 
     plt.show()
 
+def main():
+    parser = argparse.ArgumentParser(description="Visualize camera positions from a calibration .npz file.")
+    parser.add_argument(
+        "--calibration-file", "-c", default=CALIBRATION_FILE,
+        help=f"Path to the calibration .npz file (default: session.yaml's own CALIBRATION_FILE, {CALIBRATION_FILE})",
+    )
+    args = parser.parse_args()
+    visualize_multicam(args.calibration_file)
+
+
 if __name__ == "__main__":
-    visualize_multicam()
+    main()

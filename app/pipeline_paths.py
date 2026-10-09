@@ -38,6 +38,16 @@ def calibration_file_glob(input_dir, camera_count, day, month):
     )
 
 
+def calibration_file_path(input_dir, camera_count, day, month):
+    """Concrete (non-glob) path for a session's calibration file -- used when
+    *writing* one (calibrate_multiview.py's own output, or a directly
+    uploaded .npz), as opposed to calibration_file_glob's job of *finding*
+    whatever already exists on disk."""
+    return os.path.join(
+        input_dir, f"multicam_calibration_{camera_count}_{TARGET_PAPER}_{day:02d}_{month:02d}.npz"
+    )
+
+
 def skeleton_csv_path(output_dir, day, month, subject_name, p_no, round_):
     return os.path.join(
         output_dir, "skeleton",
@@ -54,3 +64,58 @@ def preview_paths(output_dir, day, month, subject_name, p_no, round_):
         os.path.join(base, f"{stem}_frame0_preview.jpg"),
         os.path.join(base, f"{stem}_bboxes.json"),
     )
+
+
+def gait_csv_path(output_dir, day, month, subject_name, p_no, round_):
+    """Matches app/routes/models.py's predict_gait output path."""
+    return os.path.join(
+        output_dir, "gait",
+        f"{day:02d}-{month:02d}_{subject_name}_p{p_no}_r{round_}_gait.csv",
+    )
+
+
+def trim_preview_paths(output_dir, day, month, subject_name, p_no, round_):
+    """Returns (trajectory_plot_jpg_path, cuts_json_path) -- matches
+    src/video_autotrim.py's _write_preview output paths."""
+    stem = f"{day:02d}-{month:02d}_{subject_name}_p{p_no}_r{round_}"
+    base = os.path.join(output_dir, "skeleton")
+    return (
+        os.path.join(base, f"{stem}_trim_preview.jpg"),
+        os.path.join(base, f"{stem}_trim_cuts.json"),
+    )
+
+
+def sibling_input_dir(input_dir, suffix):
+    """synchronized_meeting_tug -> synchronized_meeting_go / _back. Mirrors
+    src/video_autotrim.py's _derive_sibling_dir (duplicated, not imported --
+    that module pulls in mmpose/torch at import time, far too heavy for this
+    long-lived web server; see this module's own docstring)."""
+    if not input_dir.endswith("_tug"):
+        raise ValueError(f"input_dir={input_dir!r} doesn't end in '_tug'")
+    return input_dir[: -len("_tug")] + suffix
+
+
+# A _tug session can run pose estimation three ways for the same round: on
+# its own raw clip ("tug"), or on either trimmed sibling clip ("go"/"back").
+# None behaves exactly like "tug" -- it's the default for every ordinary
+# (non-tug) session, where this distinction doesn't exist at all.
+POSE_VARIANTS = ("go", "back")
+
+
+def variant_input_dir(input_dir, variant):
+    """Which raw video directory a pose-estimation run should read for this
+    variant: the session's own input_dir for None/"tug", the sibling _go/
+    _back dir otherwise."""
+    if variant in (None, "tug"):
+        return input_dir
+    return sibling_input_dir(input_dir, f"_{variant}")
+
+
+def variant_subject_name(subject_name, variant):
+    """Suffixes the subject name for go/back variants so their skeleton/
+    preview/gait output doesn't collide with the plain tug output under the
+    same output_dir -- None/"tug" keeps today's unsuffixed naming so
+    non-tug sessions (and a tug session's own "tug" variant) are unaffected."""
+    if variant in (None, "tug"):
+        return subject_name
+    return f"{subject_name}_{variant}"

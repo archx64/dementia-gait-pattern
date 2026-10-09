@@ -12,9 +12,11 @@ Base = declarative_base()
 
 class CaptureSession(Base):
     """One subject's recording day -- the fields config/session.yaml used to
-    hold, minus `round`: a subject typically walks `total_rounds` times in a
+    hold, minus `round`: a subject walks an arbitrary number of times in a
     single day, and each round gets its own videos/jobs (see Job.round)
-    rather than requiring a separate CaptureSession per round."""
+    rather than requiring a separate CaptureSession per round. How many
+    rounds exist is derived from what's on disk/uploaded (see
+    app/routes/sessions.py's `_discover_rounds`), not stored here."""
 
     __tablename__ = "capture_sessions"
 
@@ -23,7 +25,6 @@ class CaptureSession(Base):
     day = Column(Integer, nullable=False)
     month = Column(Integer, nullable=False)
     p_no = Column(Integer, nullable=False)
-    total_rounds = Column(Integer, nullable=False, default=1)
     camera_count = Column(Integer, nullable=False, default=2)
     input_dir = Column(String, nullable=False)
     output_dir = Column(String, nullable=False)
@@ -43,8 +44,14 @@ class Job(Base):
 
     id = Column(Integer, primary_key=True)
     capture_session_id = Column(Integer, ForeignKey("capture_sessions.id"), nullable=False)
-    job_type = Column(String, nullable=False)  # calibration | pose_preview | pose_estimation
+    job_type = Column(String, nullable=False)  # calibration | pose_preview | pose_estimation | tug_trim_preview | tug_trim
     round = Column(Integer, nullable=True)
+    # Which physical clip a pose_preview/pose_estimation job for a _tug
+    # session's round actually targets: None/"tug" for the session's own raw
+    # clip, "go"/"back" for the sibling trimmed clips (see
+    # app/pipeline_paths.py's variant_input_dir/variant_subject_name). Always
+    # None for non-tug sessions.
+    variant = Column(String, nullable=True)
     status = Column(String, nullable=False, default="pending")  # pending|running|succeeded|failed
     target_person_idx = Column(Integer, nullable=True)
     log_path = Column(String, nullable=True)

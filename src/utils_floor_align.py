@@ -16,18 +16,18 @@ SUBJECT_NAME = _cfg["subject_name"]
 P_NO         = _cfg["p_no"]
 ROUND        = _cfg["round"]
 
-INPUT_DIR = _cfg.get("input_dir", "synchronized_phramongkut")
+INPUT_DIR = _cfg.get("input_dir", "~/Videos")
 CAMERA_COUNT = _cfg.get("camera_count", 2)
 
 X_LIMITS = (-2, 2)    # Width (meters)
-Y_LIMITS = (-8, 0)    # Depth (meters)
+Y_LIMITS = (-5, 2)    # Depth (meters)
 Z_LIMITS = (0, 3)     # Height (meters)
 
 DAY   = _cfg["day"]
 MONTH = _cfg["month"]
 
-INTERPOLATE_MISSING = True  
-SKELETON_SMOOTHING = False
+INTERPOLATE_MISSING = False
+SKELETON_SMOOTHING = True
 
 ALIGNMENT_METHOD = _cfg.get('alignment_method', 'pca')
 
@@ -259,7 +259,7 @@ def detect_corners(cam_config):
 VIDEO_PATHS = [
     os.path.join(INPUT_DIR, f'{DAY:02d}-{MONTH:02d}' , f'p{P_NO}' ,f'r{ROUND}', 'c1.mp4'),
     os.path.join(INPUT_DIR, f'{DAY:02d}-{MONTH:02d}' ,f'p{P_NO}' ,f'r{ROUND}', 'c2.mp4'),
-    # os.path.join(INPUT_DIR, f'{DAY:02d}-{MONTH:02d}' , f'p{P_NO}' ,f'r{ROUND}', 'c3.mp4')
+    os.path.join(INPUT_DIR, f'{DAY:02d}-{MONTH:02d}' , f'p{P_NO}' ,f'r{ROUND}', 'c3.mp4')
 
     # os.path.join(
     #     INPUT_DIR, f"{SUBJECT_NAME}/{ROUND}", f"{SUBJECT_NAME}_{ROUND}_AILab1.avi"
@@ -275,7 +275,9 @@ VIDEO_PATHS = [
     # ),
 ]
 
-FPS_ANALYSIS = 25
+FPS_ANALYSIS = _cfg.get('fps_analysis', 25)
+# Video width / calibration image width, e.g. 1920/2304 when calibrating at 2304x1296 but analysing 1080p.
+K_SCALE = _cfg.get('k_scale', 1.0)
 ROBUST_TRIANGULATION = True
 
 # OUTPUT_DIR = "output"
@@ -296,11 +298,15 @@ CALIBRATION_FILE = os.path.join(
 
 MODEL_ALIAS = "rtmpose-l-wholebody"
 
-LIB_DIR = "/home/aicenter/Dev/lib"
+LIB_DIR = os.path.join(os.path.expandvars('$HOME'), "Dev/lib")
 
 CONFIG_PATH = os.path.join(
     LIB_DIR, "mmpose/configs/wholebody_2d_keypoint/rtmpose/cocktail14"
 )
+
+# CONFIG_PATH = os.path.join(
+#     LIB_DIR, "mmpose/configs/wholebody_2d_keypoint/rtmpose/cocktail14"
+# )
 
 WEIGHT_PATH = os.path.join(LIB_DIR, "mmpose_weights")
 
@@ -475,9 +481,10 @@ class SkeletonSmoother:
 
 
 class MultiviewTriangulator:
-    def __init__(self, npz_path, cam_names):
+    def __init__(self, npz_path, cam_names, k_scale=1.0):
         self.cameras = dict()
         self.data = np.load(npz_path)
+        S = np.diag([k_scale, k_scale, 1.0])  # scales fx, fy, cx, cy; leaves K's last row [0, 0, 1]
 
         all_keys = list(self.data.keys())
 
@@ -488,7 +495,7 @@ class MultiviewTriangulator:
         for i, prefix in enumerate(sorted_prefixes):
             if i >= len(cam_names):
                 break
-            K = self.data[f"{prefix}_K"]
+            K = S @ self.data[f"{prefix}_K"]
             R = self.data[f"{prefix}_R"]
             T = self.data[f"{prefix}_T"]
             RT = np.hstack((R, T))

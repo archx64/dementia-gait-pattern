@@ -2,6 +2,56 @@
 
 ## How to run the scripts
 
+### Install MMCV
+
+Create a UV environment with python 3.10
+
+```bash
+uv venv ${ENV_NAME} --python=3.10
+```
+
+Install `pip` and `wheel`
+
+```bash
+uv pip install pip wheel
+```
+
+Install correct version of PyTorch
+
+```bash
+uv pip install torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2 --index-url https://download.pytorch.org/whl/cu121
+```
+
+Install mmcv from OpenMMLab servers
+
+```bash
+uv pip install mmcv==2.1.0 -f https://download.openmmlab.com/mmcv/dist/cu121/torch2.1/index.html
+```
+
+Install mmdet
+
+```bash
+uv pip install mmdet==3.2.0
+```
+
+Install `setuptools`
+
+```bash
+uv pip install 'setuptools<82'
+```
+
+Install `chumpy` from Github
+
+```bash
+uv pip install git+https://github.com/mattloper/chumpy.git --no-build-isolation
+```
+
+Install mmpose
+
+```bash
+uv pip install mmpose==1.3.2
+```
+
 ### File Directory
 
 ```bash

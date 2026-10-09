@@ -1,26 +1,26 @@
+/* Discord dark theme -- forced (not a light/dark toggle): bg/fg tokens taken
+   from Discord's own dark-theme palette (--background-primary/-secondary and
+   its text-normal/text-muted). "gg sans" is Discord's actual custom font and
+   isn't publicly distributable, so this loads its own first documented
+   fallback, Noto Sans, from Google Fonts, then the rest of Discord's real
+   fallback stack. */
 :root {
-  color-scheme: light dark;
-  --bg: #ffffff;
-  --fg: #1a1a1a;
-  --muted: #666;
-  --border: #ddd;
-  --accent: #2563eb;
+  color-scheme: dark;
+  --bg: #313338;
+  --bg-secondary: #2b2d31;
+  --bg-tertiary: #1e1f22;
+  --fg: #f2f3f5;
+  --muted: #949ba4;
+  --border: #3f4147;
+  --accent: #5865f2;
+  --accent-hover: #4752c4;
   --accent-fg: #ffffff;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16181d;
-    --fg: #e6e6e6;
-    --muted: #9aa0a6;
-    --border: #33363d;
-    --accent: #3b82f6;
-    --accent-fg: #0b0d10;
-  }
+  --danger: #da373c;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--fg);
 }
@@ -29,6 +29,7 @@ body {
   align-items: center;
   gap: 1.5rem;
   padding: 0.75rem 1.5rem;
+  background: var(--bg-secondary);
   border-bottom: 1px solid var(--border);
 }
 .topbar .brand { font-weight: 600; text-decoration: none; color: var(--fg); }
@@ -48,8 +49,12 @@ h1 { font-size: 1.5rem; }
   border: none;
   cursor: pointer;
   font-size: 0.95rem;
+  font-family: inherit;
 }
+.button:hover:not(:disabled) { background: var(--accent-hover); }
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
+.button-danger { background: var(--danger); color: #ffffff; }
+.button-danger:hover:not(:disabled) { background: #a12d2f; }
 .data-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
 .data-table th, .data-table td {
   text-align: left;
@@ -63,14 +68,14 @@ h1 { font-size: 1.5rem; }
   padding: 0.4rem;
   border: 1px solid var(--border);
   border-radius: 4px;
-  background: var(--bg);
+  background: var(--bg-tertiary);
   color: var(--fg);
 }
 fieldset { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 1rem; }
 .actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
 .log-box {
-  background: #0d1117;
-  color: #c9d1d9;
+  background: var(--bg-tertiary);
+  color: var(--fg);
   padding: 1rem;
   border-radius: 6px;
   max-height: 400px;
@@ -78,7 +83,7 @@ fieldset { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 1
   white-space: pre-wrap;
   font-size: 0.85rem;
 }
-.error { color: #dc2626; }
+.error { color: var(--danger); }
 .image-select-wrap { position: relative; display: inline-block; max-width: 100%; }
 .image-select-wrap img { max-width: 100%; height: auto; display: block; }
 .click-marker {
