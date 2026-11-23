@@ -1,1 +1,1 @@
-python -um src.pose_estimation && python -um src.gait_analysis
+python -um source.pose_estimation && python -um source.gait_analysis

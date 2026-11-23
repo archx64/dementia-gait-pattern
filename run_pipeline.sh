@@ -12,7 +12,7 @@ cfg['round'] = $r
 with open('config/session.yaml', 'w') as f:
     yaml.dump(cfg, f)
 "
-  python -um src.pose_estimation
+  python -um source.pose_estimation
   if [ $? -ne 0 ]; then
     echo "ERROR: round $r failed, stopping."
     break

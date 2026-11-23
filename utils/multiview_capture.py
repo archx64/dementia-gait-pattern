@@ -1,6 +1,6 @@
 import os, time, datetime, threading, cv2
 import numpy as np
-from src.utils_floor_align import INFO, WARNING, ERROR, FPS_ANALYSIS, SUBJECT_NAME
+from source.utils_floor_align import INFO, WARNING, ERROR, FPS_ANALYSIS, SUBJECT_NAME
 
 # configuration
 CAMERA_SOURCES = [

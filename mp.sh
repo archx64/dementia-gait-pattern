@@ -1,1 +1,1 @@
-python -um src.motion_playback
+python -um source.motion_playback

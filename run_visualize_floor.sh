@@ -8,6 +8,6 @@ PYTHON=${HOME}/UV/openmmlab/bin/python
 cd "${0:A:h}"  # project root = this script's directory
 
 
-"$PYTHON" -um src.visualize_floor \
+"$PYTHON" -um source.visualize_floor \
     --calibration-file ~/Pictures/calibration_mu_01_04/calibration_3_cam_01_04.npz
 

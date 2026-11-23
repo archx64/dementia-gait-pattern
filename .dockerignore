@@ -1,0 +1,7 @@
+# Only what the image copies; everything else (videos, outputs, datasets) stays out of the build context.
+*
+!config/session.yaml
+!source/
+!gait_model/v5/
+!webapp/
+**/__pycache__

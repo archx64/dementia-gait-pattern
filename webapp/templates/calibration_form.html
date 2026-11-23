@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Calibrate cameras · Gait Analysis{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Calibrate cameras</h1>
+<p class="text-muted mb-4">ChArUco board calibration (<code>source/charuco_calibration.py</code>). Camera <em>k</em> here must be
+  the same physical camera as video <em>k</em> when you predict gait.</p>
+
+<form method="post" action="/calibrations" enctype="multipart/form-data">
+  <div class="card mb-4">
+    <div class="card-body row g-3">
+      <div class="col-sm-3">
+        <label class="form-label" for="cameras">Cameras</label>
+        <select class="form-select" id="cameras" name="cameras" onchange="location.search = '?cameras=' + this.value">
+          {% for n in range(2, 9) %}<option value="{{ n }}" {{ 'selected' if n == cameras }}>{{ n }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-9">
+        <label class="form-label" for="name">Name</label>
+        <input class="form-control" id="name" name="name" required placeholder="e.g. Meeting room, 21 July">
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">Intrinsics</div>
+    <div class="card-body">
+      <p class="text-muted">Many photos (or a video) of the board per camera, held at different angles and distances across the
+        whole frame.</p>
+      <div class="mb-3">
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="intrinsics_mode" id="mode-separate" value="separate" checked onchange="syncMode()">
+          <label class="form-check-label" for="mode-separate">Separate images for each camera</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="intrinsics_mode" id="mode-shared" value="shared" onchange="syncMode()">
+          <label class="form-check-label" for="mode-shared">One set shared by all cameras (identical camera models)</label>
+        </div>
+      </div>
+      <div id="intrinsics-shared" hidden>
+        <label class="form-label" for="intrinsics_shared">Images or video, all cameras</label>
+        <input class="form-control" type="file" id="intrinsics_shared" name="intrinsics_shared" accept="image/*,video/*" multiple>
+      </div>
+      <div id="intrinsics-separate" class="row g-3">
+        {% for k in range(1, cameras + 1) %}
+        <div class="col-md-6">
+          <label class="form-label" for="intrinsics_cam{{ k }}">Camera {{ k }}</label>
+          <input class="form-control" type="file" id="intrinsics_cam{{ k }}" name="intrinsics_cam{{ k }}" accept="image/*,video/*" multiple required>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">Extrinsics</div>
+    <div class="card-body">
+      <p class="text-muted">One photo per camera of the board in the scene, in the <strong>same position</strong> for every
+        camera (the board defines the world origin).</p>
+      <div class="row g-3">
+        {% for k in range(1, cameras + 1) %}
+        <div class="col-md-6">
+          <label class="form-label" for="extrinsics_cam{{ k }}">Camera {{ k }}</label>
+          <input class="form-control" type="file" id="extrinsics_cam{{ k }}" name="extrinsics_cam{{ k }}" accept="image/*,video/*" required>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <details>
+        <summary>Board settings (leave blank for the A0 board defaults)</summary>
+        <div class="row g-3 mt-1">
+          <div class="col-6 col-md-2">
+            <label class="form-label" for="squares-x">Squares X</label>
+            <input class="form-control" type="number" min="2" id="squares-x" name="squares-x" placeholder="5">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label" for="squares-y">Squares Y</label>
+            <input class="form-control" type="number" min="2" id="squares-y" name="squares-y" placeholder="7">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label" for="square-length-mm">Square (mm)</label>
+            <input class="form-control" type="number" min="1" step="any" id="square-length-mm" name="square-length-mm" placeholder="163">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label" for="marker-length-mm">Marker (mm)</label>
+            <input class="form-control" type="number" min="1" step="any" id="marker-length-mm" name="marker-length-mm" placeholder="121.5">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="aruco-dict">ArUco dictionary</label>
+            <select class="form-select" id="aruco-dict" name="aruco-dict">
+              <option value="">Default (DICT_6X6_250)</option>
+              {% for d in aruco_dicts %}<option>{{ d }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" type="submit">Calibrate</button>
+</form>
+
+<script>
+  function syncMode() {
+    const shared = document.getElementById("mode-shared").checked;
+    document.getElementById("intrinsics-shared").hidden = !shared;
+    document.getElementById("intrinsics-separate").hidden = shared;
+    document.getElementById("intrinsics_shared").required = shared;
+    document.querySelectorAll("#intrinsics-separate input").forEach(input => input.required = !shared);
+  }
+  syncMode();
+</script>
+{% endblock %}

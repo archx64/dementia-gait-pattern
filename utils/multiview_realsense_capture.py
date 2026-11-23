@@ -1,7 +1,7 @@
 import os, time, datetime, threading, cv2
 import pyrealsense2 as rs
 import numpy as np  # added for grid placeholder logic
-from src.utils_floor_align import INFO, WARNING, ERROR, FPS_ANALYSIS, SUBJECT_NAME, REALSENSE_IP
+from source.utils_floor_align import INFO, WARNING, ERROR, FPS_ANALYSIS, SUBJECT_NAME, REALSENSE_IP
 from colorama import init
 
 # configuration

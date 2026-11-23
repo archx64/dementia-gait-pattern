@@ -11,7 +11,7 @@ cfg['round'] = $r
 with open('config/session.yaml', 'w') as f:
     yaml.dump(cfg, f)
 "
-  python -um src.motion_playback_halpe26
+  python -um source.motion_playback_halpe26
   if [ $? -ne 0 ]; then
     echo "ERROR: round $r failed, stopping."
     break

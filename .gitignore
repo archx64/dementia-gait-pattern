@@ -14,3 +14,7 @@ output_*/
 calibration_*/
 __pycache__/
 plans/
+webapp_data/
+sim_videos/
+body_models/
+package/data/

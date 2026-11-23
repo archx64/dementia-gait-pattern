@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ calibration.name }} · Gait Analysis{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+  <h1 class="h3 mb-0">{{ calibration.name }}</h1>
+  <span class="badge status status-{{ calibration.status|lower|replace(' ', '-') }} fs-6">{{ calibration.status }}</span>
+</div>
+<p class="text-muted mb-4">{{ calibration.cameras }} cameras · {{ "shared" if calibration.shared else "per-camera" }} intrinsics
+  · created {{ calibration.created }}</p>
+
+{% if active %}
+<div class="alert alert-secondary d-flex align-items-center gap-2">
+  <div class="spinner-border spinner-border-sm" role="status"></div> Calibrating... this page refreshes by itself.
+</div>
+{% elif calibration.status == "Failed" %}
+<div class="alert alert-danger">Calibration failed - see the log below.</div>
+{% endif %}
+
+{% if npz %}
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    RMS reprojection errors
+    <div class="d-flex gap-2">
+      <a class="btn btn-sm btn-secondary" href="{{ npz }}" download>Download .npz</a>
+      <a class="btn btn-sm btn-primary" href="/runs/new?calibration={{ calibration.id }}">Predict gait with this</a>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <thead><tr><th class="ps-3">Camera</th><th>Intrinsics (px)</th><th>Extrinsics (px)</th></tr></thead>
+      <tbody>
+      {% for cam, intrinsics, extrinsics in errors %}
+        <tr><td class="ps-3">{{ cam }}</td><td>{{ intrinsics }}</td><td>{{ extrinsics }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer text-muted small">Below 0.5 px is good; above 1 px makes triangulation unreliable.</div>
+</div>
+{% endif %}
+
+{% if debug_images %}
+<div class="card mb-4">
+  <div class="card-header">Extrinsics detections</div>
+  <div class="card-body row g-3">
+    {% for image in debug_images %}
+    <div class="col-md-4"><a href="{{ image }}" target="_blank"><img class="preview" src="{{ image }}" alt="board detection"></a></div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<details {{ 'open' if calibration.status != "Done" }}>
+  <summary>Log</summary>
+  <pre class="log mt-2">{{ log }}</pre>
+</details>
+{% endblock %}

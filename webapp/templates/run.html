@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}P{{ run.p_no }} round {{ run.round }} · Gait Analysis{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+  <h1 class="h3 mb-0">P{{ run.p_no }}{% if run.name %} · {{ run.name }}{% endif %} · Round {{ run.round }} · {{ round_types[run.round_type] }}</h1>
+  <span class="badge status status-{{ run.status|lower|replace(' ', '-') }} fs-6">{{ run.status }}</span>
+</div>
+<p class="text-muted mb-4">Recorded {{ "%02d-%02d" % (run.day, run.month) }} ·
+  calibration <a href="/calibrations/{{ run.calibration }}">{{ run.calibration_name }}</a> ·
+  {{ run.cameras }} cameras{% if run.resolution %} · {{ run.resolution }} at {{ "%g" % run.fps }} fps{% endif %}</p>
+
+{% if recorded %}
+<div class="card mb-4">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    Recording · {{ "%d:%02d" % (elapsed // 60, elapsed % 60) }}
+    <form method="post" action="/runs/{{ run.id }}/stop">
+      <button class="btn btn-danger" type="submit">Stop recording</button>
+    </form>
+  </div>
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <thead><tr><th class="ps-3">Camera</th><th class="text-end">Frames saved</th><th></th></tr></thead>
+      <tbody>
+      {% for frames, stopped in recorded %}
+        <tr><td class="ps-3">Camera {{ loop.index }}</td><td class="text-end">{{ frames }}</td>
+          <td>{% if stopped %}<span class="badge status status-failed">Disconnected</span>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer text-muted small">Stop when the participant has finished the round. This page refreshes by itself.</div>
+</div>
+{% elif active %}
+<div class="alert alert-secondary d-flex align-items-center gap-2">
+  <div class="spinner-border spinner-border-sm" role="status"></div> {{ run.status }}... this page refreshes by itself.
+</div>
+{% elif run.status == "Failed" %}
+<div class="alert alert-danger">The pipeline failed - see the log below.</div>
+{% endif %}
+
+{% if results %}
+<div class="card mb-4">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    Gait parameters
+    <div class="d-flex gap-2">
+      <a class="btn btn-sm btn-secondary" href="{{ skeleton_csv }}" download>Skeleton CSV</a>
+      <a class="btn btn-sm btn-primary" href="{{ gait_csv }}" download>Gait parameters CSV</a>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <thead><tr><th class="ps-3">Parameter</th><th class="text-end">Left</th><th class="text-end">Right</th><th>Unit</th></tr></thead>
+      <tbody>
+      {% for name, left, right, unit in results %}
+        {% set fmt = "%.1f" if unit in ["steps/min", "%"] else "%.2f" %}
+        <tr><td class="ps-3">{{ name }}</td><td class="text-end">{{ fmt % left }}</td><td class="text-end">{{ fmt % right }}</td><td class="text-muted">{{ unit }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer text-muted small">Predicted by the fine-tuned v5 GaitGRU from the feet keypoints of the 3D skeleton.</div>
+</div>
+{% endif %}
+
+{% if body_models %}
+<div class="card mb-4" id="body-viewer">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    3D motion
+    <div class="d-flex gap-2">
+      {% for name, url in body_models %}
+      <input type="radio" class="btn-check" name="body-model" id="body-model-{{ loop.index }}" value="{{ url }}" {{ 'checked' if loop.first }}>
+      <label class="btn btn-sm btn-outline-primary" for="body-model-{{ loop.index }}">{{ name }}</label>
+      {% endfor %}
+    </div>
+  </div>
+  <canvas class="body-canvas"></canvas>
+  <div class="card-footer d-flex align-items-center gap-3">
+    <button class="btn btn-sm btn-secondary" type="button" data-play>Pause</button>
+    <input class="form-range flex-grow-1" type="range" min="0" value="0">
+    <span class="text-muted small text-nowrap"><span data-time>0.00 s</span> · fit error <span data-error></span></span>
+  </div>
+</div>
+<script type="importmap">
+  {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module" src="/static/body_viewer.js"></script>
+{% endif %}
+
+{% if detected %}
+{% set picking = run.status == "Select person" %}
+{% set chosen = run.person if run.person is defined else detected.walker %}
+<details class="card mb-4" {{ 'open' if picking }}>
+  <summary class="card-header">
+    {% if picking %}Who is the participant?{% else %}Participant: P{{ run.person }}{% if run.auto_pick %}, picked automatically{% endif %}
+    <span class="text-muted fw-normal">· choose another</span>{% endif %}
+  </summary>
+  <div class="card-body">
+    <form method="post" action="/runs/{{ run.id }}/person">
+      <p class="text-muted">People detected in camera 1's first frame{% if detected.walker is defined %}; P{{ detected.walker }} is the one
+        who walks the most{% endif %}. The participant is then matched in the other cameras and tracked through the round{% if not picking %};
+        choosing another person runs pose estimation and the prediction again{% endif %}.</p>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        {% for box in detected.bboxes %}
+        <input type="radio" class="btn-check" name="person" id="person{{ loop.index0 }}" value="{{ loop.index0 }}" required {{ 'checked' if loop.index0 == chosen }}>
+        <label class="btn btn-outline-primary" for="person{{ loop.index0 }}">P{{ loop.index0 }}{% if loop.index0 == detected.walker %} · walking{% endif %}</label>
+        {% endfor %}
+        <button class="btn btn-primary ms-auto" type="submit">Estimate pose and predict</button>
+      </div>
+    </form>
+    <img class="preview" src="{{ preview }}" alt="camera 1, first frame, with numbered person boxes">
+  </div>
+</details>
+{% endif %}
+
+<details {{ 'open' if run.status == "Failed" }}>
+  <summary>Log</summary>
+  <pre class="log mt-2">{{ log }}</pre>
+</details>
+{% endblock %}
