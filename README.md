@@ -157,8 +157,22 @@ With Docker (needs the NVIDIA Container Toolkit; the image includes the pose mod
 docker compose up -d --build   # then open http://localhost:8000
 ```
 
+That is the desktop mode: RTMW-x (133 keypoints) with the RTMDet-m person detector, for a PC with an NVIDIA GPU. The
+edge mode, for an NVIDIA Jetson Orin on JetPack 6.1 or 6.2, uses RTMPose-m Halpe26 (body and feet, the keypoints the
+gait model needs) with RTMDet-tiny, about a fifth of the compute. Build and run it on the Jetson; mmcv is compiled
+there, so the first build takes an hour or more:
+
+```bash
+docker compose up -d --build webapp-edge
+```
+
+The skeleton keeps COCO-WholeBody's 133 columns in both modes; in edge mode the face and hand columns are empty. On one
+trial the two modes' gait parameters agreed within 0.6 steps/min and 0.01 m/s, but the gait model was validated
+against Vicon on RTMW-x keypoints only. The simulated cameras below use the desktop image.
+
 Calibrations, videos and results are kept in the `webapp_data` Docker volume. Without Docker, from the repo root
-in the openmmlab environment (data goes to `./webapp_data`, or `$WEBAPP_DATA`):
+in the openmmlab environment (data goes to `./webapp_data`, or `$WEBAPP_DATA`; add `POSE_MODE=edge` for the edge
+models):
 
 ```bash
 uvicorn webapp.main:app --host 0.0.0.0 --port 8000

@@ -1,4 +1,5 @@
 import cv2, os, sys, csv, json, torch, functools
+import mmpose
 import numpy as np
 from matplotlib import pyplot as plt
 from mmpose.apis import MMPoseInferencer
@@ -31,9 +32,26 @@ from source.utils_floor_align import (
     draw_person_boxes,
 )
 
-# rtmw-x whole body model
-MODEL_CONFIG = "rtmw-x_8xb320-270e_cocktail14-384x288.py"
-MODEL_CHECKPOINT = "rtmw-x_simcc-cocktail14_pt-ucoco_270e-384x288-f840f204_20231122.pth"
+# Models, picked by the POSE_MODE environment variable (each Docker image sets its own):
+#   desktop (default): RTMW-x whole body, with MMPose's default person detector (RTMDet-m at 640 px)
+#   edge: RTMPose-m Halpe26 (body and feet) with RTMDet-tiny at 640 px, a fifth of the compute (NVIDIA Jetson).
+#         RTMDet-nano at 320 px flickered on people half hidden behind furniture and find_walker chose one of them.
+# Both write COCO-WholeBody's 133 keypoints: KEYPOINTS[j] is the model's keypoint for joint j (None: left empty).
+MMPOSE = os.path.join(os.path.dirname(mmpose.__file__), ".mim")
+RTMPOSE_URL = "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/"
+MODEL, KEYPOINTS = {
+    "desktop": (dict(pose2d=os.path.join(CONFIG_PATH, "rtmw-x_8xb320-270e_cocktail14-384x288.py"),
+                     pose2d_weights=os.path.join(WEIGHT_PATH, "rtmw-x_simcc-cocktail14_pt-ucoco_270e-384x288-f840f204_20231122.pth")),
+                list(range(133))),
+    "edge": (dict(pose2d=os.path.join(MMPOSE, "configs/body_2d_keypoint/rtmpose/body8/rtmpose-m_8xb512-700e_body8-halpe26-384x288.py"),
+                  pose2d_weights=RTMPOSE_URL + "rtmpose-m_simcc-body7_pt-body7-halpe26_700e-384x288-89e6428b_20230605.pth",
+                  det_model=os.path.join(MMPOSE, "demo/mmdetection_cfg/rtmdet_tiny_8xb32-300e_coco.py"),
+                  det_weights="https://download.openmmlab.com/mmdetection/v3.0/rtmdet/rtmdet_tiny_8xb32-300e_coco/"
+                              "rtmdet_tiny_8xb32-300e_coco_20220902_112414-78e30dcc.pth",
+                  det_cat_ids=(0,)),
+             # Halpe26: COCO's 17 body keypoints, head, neck, hip, then big toes, small toes and heels (left, right)
+             list(range(17)) + [20, 22, 24, 21, 23, 25] + [None] * 110),
+}[os.environ.get("POSE_MODE", "desktop")]
 
 # CONFIDENCE_THR = 0.4
 
@@ -146,14 +164,10 @@ def find_walker(cap, inferencer, bboxes):
 
 def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(INFO + f"Initializing RTMW-x on {device}...")
+    print(INFO + f"Initializing {os.path.basename(MODEL['pose2d'])} on {device}...")
 
     torch.load = functools.partial(torch.load, weights_only=False)
-    inferencer = MMPoseInferencer(
-        pose2d=os.path.join(CONFIG_PATH, MODEL_CONFIG),
-        pose2d_weights=os.path.join(WEIGHT_PATH, MODEL_CHECKPOINT),
-        device=device,
-    )
+    inferencer = MMPoseInferencer(**MODEL, device=device)
 
     caps = [cv2.VideoCapture(v) for v in VIDEO_PATHS]
 
@@ -210,8 +224,8 @@ def main():
 
     # store ALL keypoints for matching
     ref_kpts = res_0[0][target_idx]["keypoints"]
-    num_joints = len(ref_kpts)
-    print(INFO + f"Detected {num_joints} keypoints from model.")
+    num_joints = len(KEYPOINTS)
+    print(INFO + f"Detected {len(ref_kpts)} keypoints from model.")
 
     indices = {0: target_idx}
     prev_centroids = {}
@@ -280,7 +294,9 @@ def main():
                 prev_centroids[i] = ((bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2)
 
         # robust triangulation
-        for j in range(num_joints):
+        for j, k in enumerate(KEYPOINTS):
+            if k is None:
+                continue
             views = []
             for cam_idx in range(len(caps)):
                 if cam_idx not in current_indices:
@@ -288,9 +304,9 @@ def main():
                 p_idx = current_indices[cam_idx]
                 pred = all_preds[cam_idx][p_idx]
 
-                score = pred["keypoint_scores"][j]
+                score = pred["keypoint_scores"][k]
                 if score > CONFIDENCE_THR:
-                    u, v = pred["keypoints"][j]
+                    u, v = pred["keypoints"][k]
                     views.append((cam_idx, (u, v)))
 
             pts_3d_frame[j] = triangulator.triangulate_one_point(views)

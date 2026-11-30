@@ -1,15 +1,19 @@
+x-webapp: &webapp  # shared by the desktop and edge services
+  ports:
+    - "8000:8000"
+  environment:
+    - TZ=${TZ:-Asia/Bangkok}  # local time for the timestamps the app shows
+    - CAMERA_URL=rtsp://cameras:8554/cam{}  # the recording form's default camera URLs: the simulated cameras below
+  volumes:
+    - webapp_data:/data  # calibrations, uploaded videos and results
+    - ./body_models:/srv/body_models:ro  # SMPL-X and SOMA files for the 3D view (licensed, so not in the image)
+  restart: unless-stopped
+
 services:
-  webapp:
+  webapp:  # desktop mode, an x86 PC with an NVIDIA GPU: docker compose up -d
+    <<: *webapp
     build: .
     image: dementia-gait-webapp
-    ports:
-      - "8000:8000"
-    environment:
-      - TZ=${TZ:-Asia/Bangkok}  # local time for the timestamps the app shows
-      - CAMERA_URL=rtsp://cameras:8554/cam{}  # the recording form's default camera URLs: the simulated cameras below
-    volumes:
-      - webapp_data:/data  # calibrations, uploaded videos and results
-      - ./body_models:/srv/body_models:ro  # SMPL-X and SOMA files for the 3D view (licensed, so not in the image)
     deploy:
       resources:
         reservations:
@@ -17,7 +21,16 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
-    restart: unless-stopped
+
+  webapp-edge:  # edge mode, an NVIDIA Jetson on JetPack 6.1/6.2: docker compose up -d webapp-edge
+    <<: *webapp
+    profiles: [edge]  # started only when named, so the desktop command above leaves it out
+    build:
+      context: .
+      args:
+        MODE: edge
+    image: dementia-gait-webapp:edge
+    runtime: nvidia
 
   cameras:  # simulated RTSP cameras for testing, only with: docker compose --profile simulation up -d
     image: dementia-gait-webapp

@@ -1,7 +1,7 @@
 """
-2D pose estimation on videos with RTMW-x, the 3-D pipeline's model (source/pose_estimation.py): 133 whole-body
-keypoints (COCO-WholeBody order) for every person in every frame. For each video, in the output folder (mirroring the
-inputs' folders, so the c1.mp4 of two rounds do not overwrite each other):
+2D pose estimation on videos with the 3-D pipeline's models (source/pose_estimation.py, set by POSE_MODE): the
+model's own keypoints (desktop: COCO-WholeBody's 133; edge: Halpe26's 26) for every person in every frame. For each
+video, in the output folder (mirroring the inputs' folders, so the c1.mp4 of two rounds do not overwrite each other):
 
     <video name>   the video with the skeletons drawn
     <name>.json    per frame, each person's box, keypoints (pixels) and keypoint scores
@@ -16,14 +16,14 @@ from pathlib import Path
 import cv2, torch
 from mmpose.apis import MMPoseInferencer
 
-from source.pose_estimation import MODEL_CHECKPOINT, MODEL_CONFIG
-from source.utils_floor_align import CONFIG_PATH, ERROR, INFO, SUCCESS, WEIGHT_PATH
+from source.pose_estimation import MODEL
+from source.utils_floor_align import ERROR, INFO, SUCCESS
 
 VIDEO_TYPES = {".mp4", ".avi", ".mov", ".mkv"}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="2D pose estimation (RTMW-x) on videos")
+    parser = argparse.ArgumentParser(description="2D pose estimation on videos")
     parser.add_argument("inputs", nargs="+", type=Path, help="video files, or folders searched for videos")
     parser.add_argument("--out-dir", type=Path, default=Path("output/pose2d"))
     args = parser.parse_args()
@@ -36,10 +36,9 @@ def main():
     root = Path(os.path.commonpath([v.parent for v in videos]))
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(INFO + f"Initializing RTMW-x on {device}...")
+    print(INFO + f"Initializing {os.path.basename(MODEL['pose2d'])} on {device}...")
     torch.load = functools.partial(torch.load, weights_only=False)
-    inferencer = MMPoseInferencer(pose2d=os.path.join(CONFIG_PATH, MODEL_CONFIG),
-                                  pose2d_weights=os.path.join(WEIGHT_PATH, MODEL_CHECKPOINT), device=device)
+    inferencer = MMPoseInferencer(**MODEL, device=device)
 
     for video in videos:
         out = args.out_dir / video.parent.relative_to(root)

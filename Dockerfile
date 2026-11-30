@@ -1,4 +1,9 @@
-FROM python:3.10-slim
+# Two modes (source/pose_estimation.py's POSE_MODE), picked with --build-arg MODE=...:
+#   desktop (default): x86 PC with an NVIDIA GPU, RTMW-x + RTMDet-m
+#   edge: NVIDIA Jetson Orin on JetPack 6.1/6.2 (L4T r36.4), RTMPose-m Halpe26 + RTMDet-tiny; build it on the Jetson
+ARG MODE=desktop
+
+FROM python:3.10-slim AS desktop
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libgl1 libglib2.0-0 build-essential git curl ffmpeg \
@@ -35,10 +40,45 @@ curl -fsSL -o $LIB_DIR/mmpose_weights/$RTMW https://download.openmmlab.com/mmpos
 python -c "from mmpose.apis import MMPoseInferencer; MMPoseInferencer(pose2d='$LIB_DIR/mmpose/configs/wholebody_2d_keypoint/rtmpose/cocktail14/rtmw-x_8xb320-270e_cocktail14-384x288.py', pose2d_weights='$LIB_DIR/mmpose_weights/$RTMW', device='cpu')"
 EOF
 
+FROM nvcr.io/nvidia/l4t-jetpack:r36.4.0 AS edge
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3-pip python3-dev python-is-python3 libopenblas0 libgl1 libglib2.0-0 build-essential git curl ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+# Same versions as desktop, except PyTorch: NVIDIA's Jetson AI Lab builds for JetPack 6 (CUDA 12.6) start at 2.8.
+# mmcv has no Jetson wheel, so its CUDA ops are compiled here for the Orin GPU (sm_87), which takes an hour or more;
+# MAX_JOBS compilers run at once, so lower it if the build runs out of memory (an 8 GB Orin Nano: 2).
+ARG MAX_JOBS=4
+RUN <<EOF
+set -e
+pip install --no-cache-dir --upgrade pip
+pip install --no-cache-dir torch==2.8.0 torchvision==0.23.0 --index-url https://pypi.jetson-ai-lab.io/jp6/cu126
+# mmcv 2.1.0's setup.py imports pkg_resources, which setuptools 81 removed
+pip install --no-cache-dir 'numpy<2' 'setuptools<81' wheel ninja psutil mmengine
+MMCV_WITH_OPS=1 FORCE_CUDA=1 TORCH_CUDA_ARCH_LIST=8.7 pip install --no-cache-dir --no-build-isolation mmcv==2.1.0
+pip install --no-cache-dir git+https://github.com/mattloper/chumpy.git --no-build-isolation
+# re-stating torch/torchvision keeps the Jetson builds (PyPI's aarch64 torch has no CUDA)
+pip install --no-cache-dir mmpose==1.3.2 mmdet==3.2.0 torch==2.8.0 torchvision==0.23.0 'numpy<2' \
+    pandas scipy matplotlib colorama tqdm pyyaml fastapi 'uvicorn[standard]' jinja2 python-multipart
+pip uninstall -y opencv-python
+pip install --no-cache-dir --force-reinstall --no-deps opencv-contrib-python==4.12.0.88
+pip install --no-cache-dir --force-reinstall --no-deps --no-build-isolation \
+    --no-binary xtcocotools,pycocotools xtcocotools==1.14.3 pycocotools==2.0.10
+EOF
+
+ENV TORCH_HOME=/opt/torch
+
+FROM ${MODE}
+ARG MODE
+
 WORKDIR /srv
 # charuco_calibration.py reads it through source/utils_floor_align.py's import
 COPY config/session.yaml config/session.yaml
 COPY source/ source/
+# loads the mode's models once, so their weights are in the image (offline) and the image is known to run them
+ENV POSE_MODE=${MODE}
+RUN python -c "from mmpose.apis import MMPoseInferencer; from source.pose_estimation import MODEL; MMPoseInferencer(**MODEL, device='cpu')"
 COPY gait_model/v5/ gait_model/v5/
 COPY webapp/ webapp/
 

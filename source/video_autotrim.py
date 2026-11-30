@@ -46,8 +46,6 @@ from source.utils_floor_align import (
     SUCCESS,
     WARNING,
     VIDEO_PATHS,
-    CONFIG_PATH,
-    WEIGHT_PATH,
     OUTPUT_CSV,
     CALIBRATION_FILE,
     FPS_ANALYSIS,
@@ -61,7 +59,7 @@ from source.utils_floor_align import (
     interpolate_skeleton,
     draw_person_boxes,
 )
-from source.pose_estimation import MODEL_CONFIG, MODEL_CHECKPOINT, CONFIDENCE_THR
+from source.pose_estimation import MODEL, CONFIDENCE_THR
 
 # Left/right hip -- a stable torso reference for gross body translation,
 # much less noisy than feet for this purpose (no ground-contact ambiguity).
@@ -90,13 +88,9 @@ def track_hip_trajectory(video_paths, calibration_file, preset_target_idx=None):
     keeps the hip-center trajectory for cut-point detection, not a full
     floor-aligned skeleton -- so no alignment/smoothing/CSV writing here."""
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(INFO + f"Initializing RTMW-x on {device}...")
+    print(INFO + f"Initializing {os.path.basename(MODEL['pose2d'])} on {device}...")
     torch.load = functools.partial(torch.load, weights_only=False)
-    inferencer = MMPoseInferencer(
-        pose2d=os.path.join(CONFIG_PATH, MODEL_CONFIG),
-        pose2d_weights=os.path.join(WEIGHT_PATH, MODEL_CHECKPOINT),
-        device=device,
-    )
+    inferencer = MMPoseInferencer(**MODEL, device=device)
 
     caps = [cv2.VideoCapture(v) for v in video_paths]
     if not all(c.isOpened() for c in caps):
