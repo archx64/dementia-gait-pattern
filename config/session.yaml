@@ -2,11 +2,11 @@ alignment_method: pca
 camera_count: 3
 day: 21
 fps_analysis: 25
-input_dir: synchronized_meeting_tug
+input_dir: synchronized_standing
 k_scale: 1
 month: 7
-output_dir: output_meeting
-p_no: 7
+output_dir: output_standing
+p_no: 1
 round: 1
-subject_name: Chanyaphat Mue-asa
+subject_name: anonymous
 total_rounds: 1
