@@ -47,8 +47,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Same versions as desktop, except PyTorch: NVIDIA's Jetson AI Lab builds for JetPack 6 (CUDA 12.6) start at 2.8.
-# mmcv has no Jetson wheel, so its CUDA ops are compiled here for the Orin GPU (sm_87), which takes an hour or more;
-# MAX_JOBS compilers run at once, so lower it if the build runs out of memory (an 8 GB Orin Nano: 2).
+# mmcv has no Jetson wheel, so its CUDA ops are compiled here for the Orin GPU (sm_87), which takes half an hour or
+# more, in a step of its own so its layer is reused; MAX_JOBS compilers run at once, so lower it if the build runs out
+# of memory (an 8 GB Orin Nano: 2).
 ARG MAX_JOBS=4
 RUN <<EOF
 set -e
@@ -57,14 +58,21 @@ pip install --no-cache-dir torch==2.8.0 torchvision==0.23.0 --index-url https://
 # mmcv 2.1.0's setup.py imports pkg_resources, which setuptools 81 removed
 pip install --no-cache-dir 'numpy<2' 'setuptools<81' wheel ninja psutil mmengine
 MMCV_WITH_OPS=1 FORCE_CUDA=1 TORCH_CUDA_ARCH_LIST=8.7 pip install --no-cache-dir --no-build-isolation mmcv==2.1.0
+EOF
+
+RUN <<EOF
+set -e
+# xtcocotools has no aarch64 wheel and its setup.py imports numpy and Cython, so build it (and pycocotools, whose
+# wheel is compiled against numpy 2) here against numpy<2, before mmpose and mmdet ask for them
+pip install --no-cache-dir cython
+pip install --no-cache-dir --no-build-isolation --no-binary xtcocotools,pycocotools xtcocotools==1.14.3 pycocotools==2.0.10
 pip install --no-cache-dir git+https://github.com/mattloper/chumpy.git --no-build-isolation
-# re-stating torch/torchvision keeps the Jetson builds (PyPI's aarch64 torch has no CUDA)
-pip install --no-cache-dir mmpose==1.3.2 mmdet==3.2.0 torch==2.8.0 torchvision==0.23.0 'numpy<2' \
+# re-stating torch/torchvision keeps the Jetson builds (PyPI's aarch64 torch has no CUDA); munkres 1.1.4 is the
+# version the desktop environment runs (3.0.0 is a rewrite, with no aarch64 wheel)
+pip install --no-cache-dir mmpose==1.3.2 mmdet==3.2.0 torch==2.8.0 torchvision==0.23.0 'numpy<2' munkres==1.1.4 \
     pandas scipy matplotlib colorama tqdm pyyaml fastapi 'uvicorn[standard]' jinja2 python-multipart
 pip uninstall -y opencv-python
 pip install --no-cache-dir --force-reinstall --no-deps opencv-contrib-python==4.12.0.88
-pip install --no-cache-dir --force-reinstall --no-deps --no-build-isolation \
-    --no-binary xtcocotools,pycocotools xtcocotools==1.14.3 pycocotools==2.0.10
 EOF
 
 ENV TORCH_HOME=/opt/torch
