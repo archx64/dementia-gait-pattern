@@ -1,0 +1,14 @@
+md5: 8073da8b89d5072969f81d97c9ac8a89
+frozen: true
+deps:
+- etag: 1e472191da4ca4fd656ccb3d3886e5ed
+  size: 150835
+  hash: md5
+  path: s3://dementia-gait/dvc-store/files/md5/1e/472191da4ca4fd656ccb3d3886e5ed
+  fs_config:
+    endpointurl: http://192.168.5.244:9000
+outs:
+- md5: 1e472191da4ca4fd656ccb3d3886e5ed
+  size: 150835
+  hash: md5
+  path: model_numpy.json

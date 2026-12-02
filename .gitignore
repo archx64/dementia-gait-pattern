@@ -18,3 +18,6 @@ webapp_data/
 sim_videos/
 body_models/
 package/data/
+*.env
+.dvc/
+.claude/

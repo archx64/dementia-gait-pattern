@@ -139,17 +139,22 @@ A FastAPI + Bootstrap app (`webapp/`) for the same workflow: calibrate the camer
 (`source/charuco_calibration.py`), then record one round from the RTSP cameras or upload its synchronized videos,
 and get the 26 gait parameters from pose estimation (`source/pose_estimation.py`, RTMW-x) and the fine-tuned v5
 GaitGRU (`gait_model/v5/batch_infer.py`). The participant is picked automatically as the person in camera 1 who walks
-the most, or by hand in camera 1's first frame (a run can be redone with another person). Each result also shows the
-walk as an animated 3D body, SMPL-X and NVIDIA SOMA fitted to the skeleton (`source/fit_body_models.py`). Discord theme
-with a light / dark switch.
+the most, or by hand in camera 1's first frame (a run can be redone with another person). Each result also plays the
+walk as the 3D skeleton: the body and feet keypoints, joined by bones. Discord theme with a light / dark switch.
 
-The body models are licensed, so they are not in the repo or the image; put them in `body_models/` (the container
-mounts it). Without them the run still gets its gait parameters, only the 3D view is left out:
+Every round also gets the dementia screening classifier from the PMU-C 12-month report (`source/screening/`, research
+use only, not a diagnosis): the probability that the participant is impaired (MCI or AZ), and the HC / MCI / AZ
+probabilities, from six TUG features of the skeleton (their median over the participant's TUG rounds of the day). Go
+and Back clips have no turn, so they give only the three walking features (speed, cadence, step length, their median
+over the participant's Go and Back rounds of the day) and the model fills in the other three with its training
+medians; the report was trained on TUG rounds, so that result is less reliable. The model is on the project MinIO, not in the repo or the image; with the
+read-only keys from its owner, fetch it into `models/screening/report2/` (the container mounts it):
 
+```bash
+dvc update models/screening/report2/model_numpy.json.dvc models/screening/report2/model_card.json.dvc
 ```
-body_models/smplx/SMPLX_NEUTRAL.npz   # from https://smpl-x.is.tue.mpg.de (research license)
-body_models/soma/skin_standard.npz    # from https://github.com/nv-tlabs/kimodo, kimodo/assets/skeletons/somaskel77
-```
+
+Without it the screening panel says the classifier isn't installed.
 
 With Docker (needs the NVIDIA Container Toolkit; the image includes the pose models, so it runs offline):
 
@@ -198,26 +203,6 @@ docker compose --profile simulation up -d
 ```
 
 Without Docker, run `python webapp/rtsp_simulator.py sim_videos` next to the app; its URLs are then the defaults.
-
-### Gait speed test (preconfigured)
-
-`package/` is a one-screen version for a site set up in advance: the page of `package/gait_speed.py`, where the doctor
-presses *START* as the participant sets off and *STOP* at the finish. The time shows at once; the walking speed, step
-length, step width and cadence follow once the gait model (v5) has analysed the recording, with the person walking
-picked automatically.
-Set the cameras' RTSP URLs, the calibration file and the walkway length in `package/config.yaml` (the page has no
-settings), then start it in the openmmlab environment (needs `ffmpeg`) and open `http://<this computer>:8000`:
-
-```bash
-python package/app.py
-```
-
-Each test's recording, analysis and results are kept in `package/data/`.
-
-The screen and buttons can instead be a Raspberry Pi running `package/gait_speed.py` (its START / STOP buttons wired
-to GPIO 17 / 27): its START, STOP and CANCEL work like the page's, and each test's walking speed, step length, step
-width and cadence come back to its screen. Copy the file to the Pi, point it at this computer (`PC_URL` in the file, or
-`GAIT_PC_URL=http://<this computer>:8000/trial`) and run `python3 gait_speed.py` there.
 
 ## Gait Cycle Parameters Data Dictionary
 

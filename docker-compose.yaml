@@ -6,7 +6,7 @@ x-webapp: &webapp  # shared by the desktop and edge services
     - CAMERA_URL=rtsp://cameras:8554/cam{}  # the recording form's default camera URLs: the simulated cameras below
   volumes:
     - webapp_data:/data  # calibrations, uploaded videos and results
-    - ./body_models:/srv/body_models:ro  # SMPL-X and SOMA files for the 3D view (licensed, so not in the image)
+    - ./models/screening:/srv/models/screening:ro  # the dementia screening classifier, fetched with DVC (not in the image)
   restart: unless-stopped
 
 services:

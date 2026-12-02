@@ -2,7 +2,8 @@
 Web app for the gait pipeline: ChArUco camera calibration (source/charuco_calibration.py),
 synchronized recording from RTSP cameras (ffmpeg), and gait-parameter prediction
 (source/pose_estimation.py -> gait_model/v5/batch_infer.py). The pipeline scripts run as
-subprocesses from the repo root, one job at a time.
+subprocesses from the repo root, one job at a time. Every round also feeds the dementia screening
+classifier from the PMU-C 12-month report (source/screening, model in models/screening/report2).
 
 Run from the repo root:  uvicorn webapp.main:app --host 0.0.0.0 --port 8000
 """
@@ -35,6 +36,8 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from source.screening import screening_model, tug_inputs
+
 REPO = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("WEBAPP_DATA", REPO / "webapp_data")).resolve()
 CALIBRATIONS, RUNS = DATA / "calibrations", DATA / "runs"
@@ -55,10 +58,15 @@ ID_PATTERN = re.compile(r"\d{8}-\d{6}-[0-9a-f]{4}")
 ANSI_CODE = re.compile(r"\x1b\[[0-9;]*m")
 RMS_LINE = re.compile(r"^\s*(\S+): intrinsics=([\d.]+)(?:, extrinsics=([\d.]+))?$", re.M)
 CAMERA_URL = os.environ.get("CAMERA_URL", "rtsp://localhost:8554/cam{}")  # the form's default: a simulated camera
+SCREENING_DIR = REPO / "models" / "screening" / "report2"  # fetched with DVC; not in the repo or the image
 
 jobs = queue.Queue()
 recordings = {}  # run id -> (ffmpeg process, its error output) per camera, while the run records
 templates = Jinja2Templates(directory=REPO / "webapp" / "templates")
+# the screening classifier and its model card, loaded once; None when they aren't installed (the app works without)
+SCREENING = ((screening_model.load(SCREENING_DIR / "model_numpy.json"),
+              json.loads((SCREENING_DIR / "model_card.json").read_text()))
+             if (SCREENING_DIR / "model_numpy.json").exists() else None)
 
 
 # ---------- storage: one folder per calibration / run, state in its meta.json ----------
@@ -71,7 +79,7 @@ def write_meta(folder, **changes):
     meta = read_meta(folder) if (folder / "meta.json").exists() else {}
     meta.update(changes)
     tmp = folder / "meta.json.tmp"
-    tmp.write_text(json.dumps(meta, indent=2))
+    tmp.write_text(json.dumps(meta, indent=2, default=float))  # default: numpy numbers (the screening inputs) as floats
     tmp.replace(folder / "meta.json")  # atomic: a page reading meanwhile sees the old or new file, never a partial one
     if "status" in changes:  # each step in the terminal; the commands' own output is in job.log
         print(f"{datetime.now():%H:%M:%S}  {folder.name}  {changes['status']}"
@@ -156,10 +164,12 @@ def predict(folder, person):
         write_meta(folder, status="Predicting gait parameters")
         ok = run_step(folder, [sys.executable, "gait_model/v5/batch_infer.py", "--skeleton-dir", skeleton,
                                "--out", folder / "output" / "gait_parameters.csv", "--fps", read_meta(folder)["fps"]])
-    if ok and read_meta(folder).get("body_models", True):  # a missing body model file or a failed fit only leaves the 3D view out
-        write_meta(folder, status="Fitting body models")
-        run_step(folder, [sys.executable, "-m", "source.fit_body_models", next(skeleton.glob("*.csv")),
-                          folder / "output" / "body", "--fps", read_meta(folder)["fps"]])
+    if ok:  # the screening classifier's inputs: all six from a TUG take, the three walking ones from a Go or Back clip
+        write_meta(folder, status="Measuring screening inputs")
+        run = read_meta(folder)
+        measure = tug_inputs.round_features if run["round_type"] == "tug" else tug_inputs.walk_features
+        features, reason = measure(next(skeleton.glob("*.csv")), run["fps"])
+        write_meta(folder, screening_features=features, screening_reason=reason)
     write_meta(folder, status=DONE if ok else FAILED)
 
 
@@ -485,6 +495,27 @@ def detections(folder):
     return json.loads(next((folder / "output" / "skeleton").glob("*_bboxes.json")).read_text())
 
 
+def screening(run):
+    """The participant's screening, scored as the report scored its patients: each input is its median over the
+    participant's rounds of that day that measured it, and enough inputs must have a value. A TUG round is scored from
+    the day's TUG rounds; a Go or Back round from the day's Go and Back rounds, which give only the three walking
+    inputs (the model fills in the others with its training medians). None when the classifier isn't installed."""
+    if not SCREENING:
+        return None
+    model, card = SCREENING
+    tug = run["round_type"] == "tug"
+    rounds = [r["screening_features"] for r in list_items(RUNS) if r["status"] == DONE and r.get("screening_features")
+              and (r["p_no"], r["day"], r["month"], r["round_type"] == "tug") == (run["p_no"], run["day"], run["month"], tug)]
+    values = [[r[f] for r in rounds if np.isfinite(r.get(f, np.nan))] for f in model["features"]]
+    result = {"rounds": len(rounds), "kind": "TUG" if tug else "Go and Back", "name": card["name"],
+              "status": card["status"], "source": model["feature_source"] + ("" if tug else ", walking only")}
+    if sum(len(v) > 0 for v in values) >= model["min_features"]:
+        p_impaired, p_classes = screening_model.predict(model, [np.median(v) if v else np.nan for v in values])
+        classes = dict(zip(model["three_class"]["classes"], p_classes[0]))
+        result.update(p_impaired=p_impaired[0], classes=classes, likely=max(classes, key=classes.get))
+    return result
+
+
 @app.get("/runs/{run_id}")
 def run_page(request: Request, run_id: str):
     folder = existing_folder(RUNS, run_id)
@@ -504,9 +535,7 @@ def run_page(request: Request, run_id: str):
                               for name, unit in PARAMETERS]
         context["skeleton_csv"] = file_url(next(skeleton.glob("*.csv")))
         context["gait_csv"] = file_url(folder / "output" / "gait_parameters.csv")
-        context["body_models"] = [(name, file_url(path)) for name, path in (
-            ("SMPL-X", folder / "output" / "body" / "smplx.json"), ("SOMA", folder / "output" / "body" / "soma.json"))
-            if path.exists()]
+        context["screening"] = screening(meta)
     return templates.TemplateResponse(request, "run.html", context)
 
 

@@ -62,29 +62,58 @@
 </div>
 {% endif %}
 
-{% if body_models %}
-<div class="card mb-4" id="body-viewer">
-  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-    3D motion
-    <div class="d-flex gap-2">
-      {% for name, url in body_models %}
-      <input type="radio" class="btn-check" name="body-model" id="body-model-{{ loop.index }}" value="{{ url }}" {{ 'checked' if loop.first }}>
-      <label class="btn btn-sm btn-outline-primary" for="body-model-{{ loop.index }}">{{ name }}</label>
-      {% endfor %}
-    </div>
+{% if screening is defined %}
+<div class="card mb-4">
+  <div class="card-header">Dementia screening <span class="text-muted fw-normal">· research use only, not a diagnosis</span></div>
+  {% if screening.classes %}
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <thead><tr><th class="ps-3">Classifier</th><th>Class</th><th class="text-end">Probability</th></tr></thead>
+      <tbody>
+        <tr><td class="ps-3">Healthy vs impaired</td><td>Impaired (MCI or AZ)</td>
+          <td class="text-end">{{ "%.0f%%" % (screening.p_impaired * 100) }}</td></tr>
+        {% for code, label in [("HC", "HC (healthy)"), ("MCI", "MCI"), ("AZ", "AZ")] %}
+        <tr class="{{ 'fw-bold' if code == screening.likely }}"><td class="ps-3">{{ "HC / MCI / AZ" if loop.first }}</td>
+          <td>{{ label }}{% if code == screening.likely %} · most probable{% endif %}</td>
+          <td class="text-end">{{ "%.0f%%" % (screening.classes[code] * 100) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
+  {% endif %}
+  {% if not screening.classes or run.screening_reason %}
+  <div class="card-body">
+    {% if screening is none %}
+    The screening classifier isn't installed: fetch it into <code>models/screening/report2</code> with DVC.
+    {% else %}
+    {% if run.screening_reason %}<p class="card-text">This round gave no screening inputs: {{ run.screening_reason }}.{% if run.round_type == "tug" %}
+      They need a whole TUG take: sit, walk out, turn, walk back, sit.{% endif %}</p>{% endif %}
+    {% if not screening.classes %}
+    {% set rounds_of = "P%d's %s rounds of %02d-%02d" % (run.p_no, screening.kind, run.day, run.month) %}
+    Not scored: {% if screening.rounds %}{{ rounds_of }} measured too few inputs{% else %}none of {{ rounds_of }} gave screening inputs{% endif %}.
+    {% endif %}
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if screening %}<div class="card-footer text-muted small">{{ screening.name }} · {{ screening.status }} · inputs: {{ screening.source }}</div>{% endif %}
+</div>
+{% endif %}
+
+{% if skeleton_csv %}
+<div class="card mb-4" id="skeleton-viewer" data-csv="{{ skeleton_csv }}" data-fps="{{ run.fps }}">
+  <div class="card-header">3D skeleton <span class="text-muted fw-normal">· left side blue, right side pink</span></div>
   <canvas class="body-canvas"></canvas>
   <div class="card-footer d-flex align-items-center gap-3">
     <button class="btn btn-sm btn-secondary" type="button" data-play>Pause</button>
     <input class="form-range flex-grow-1" type="range" min="0" value="0">
-    <span class="text-muted small text-nowrap"><span data-time>0.00 s</span> · fit error <span data-error></span></span>
+    <span class="text-muted small text-nowrap" data-time>0.00 s</span>
   </div>
 </div>
 <script type="importmap">
   {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
-<script type="module" src="/static/body_viewer.js"></script>
+<script type="module" src="/static/skeleton_viewer.js"></script>
 {% endif %}
 
 {% if detected %}
