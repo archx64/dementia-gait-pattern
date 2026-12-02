@@ -1,6 +1,6 @@
 # Two modes (source/pose_estimation.py's POSE_MODE), picked with --build-arg MODE=...:
 #   desktop (default): x86 PC with an NVIDIA GPU, RTMW-x + RTMDet-m
-#   edge: NVIDIA Jetson Orin on JetPack 6.1/6.2 (L4T r36.4), RTMPose-m Halpe26 + RTMDet-tiny; build it on the Jetson
+#   edge: NVIDIA Jetson Orin on JetPack 6.1/6.2 (L4T r36.4), RTMPose-l Halpe26 + RTMDet-tiny; build it on the Jetson
 ARG MODE=desktop
 
 FROM python:3.10-slim AS desktop

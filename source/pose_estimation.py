@@ -34,7 +34,8 @@ from source.utils_floor_align import (
 
 # Models, picked by the POSE_MODE environment variable (each Docker image sets its own):
 #   desktop (default): RTMW-x whole body, with MMPose's default person detector (RTMDet-m at 640 px)
-#   edge: RTMPose-m Halpe26 (body and feet) with RTMDet-tiny at 640 px, a fifth of the compute (NVIDIA Jetson).
+#   edge: RTMPose-l Halpe26 (body and feet) with RTMDet-tiny at 640 px (NVIDIA Jetson). RTMPose-m lost the hips of
+#         a participant sitting in the TUG chair, which broke the TUG segmentation for the screening classifier.
 #         RTMDet-nano at 320 px flickered on people half hidden behind furniture and find_walker chose one of them.
 # Both write COCO-WholeBody's 133 keypoints: KEYPOINTS[j] is the model's keypoint for joint j (None: left empty).
 MMPOSE = os.path.join(os.path.dirname(mmpose.__file__), ".mim")
@@ -43,8 +44,8 @@ MODEL, KEYPOINTS = {
     "desktop": (dict(pose2d=os.path.join(CONFIG_PATH, "rtmw-x_8xb320-270e_cocktail14-384x288.py"),
                      pose2d_weights=os.path.join(WEIGHT_PATH, "rtmw-x_simcc-cocktail14_pt-ucoco_270e-384x288-f840f204_20231122.pth")),
                 list(range(133))),
-    "edge": (dict(pose2d=os.path.join(MMPOSE, "configs/body_2d_keypoint/rtmpose/body8/rtmpose-m_8xb512-700e_body8-halpe26-384x288.py"),
-                  pose2d_weights=RTMPOSE_URL + "rtmpose-m_simcc-body7_pt-body7-halpe26_700e-384x288-89e6428b_20230605.pth",
+    "edge": (dict(pose2d=os.path.join(MMPOSE, "configs/body_2d_keypoint/rtmpose/body8/rtmpose-l_8xb512-700e_body8-halpe26-384x288.py"),
+                  pose2d_weights=RTMPOSE_URL + "rtmpose-l_simcc-body7_pt-body7-halpe26_700e-384x288-734182ce_20230605.pth",
                   det_model=os.path.join(MMPOSE, "demo/mmdetection_cfg/rtmdet_tiny_8xb32-300e_coco.py"),
                   det_weights="https://download.openmmlab.com/mmdetection/v3.0/rtmdet/rtmdet_tiny_8xb32-300e_coco/"
                               "rtmdet_tiny_8xb32-300e_coco_20220902_112414-78e30dcc.pth",
