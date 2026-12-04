@@ -218,6 +218,7 @@ def main():
         """Fresh or pretrained starting model for one fold, with its input normalization."""
         if args.init == "synthetic":
             model = copy.deepcopy(pretrained)
+            model.gru.flatten_parameters()  # deepcopy leaves the GRU weights non-contiguous
             in_mean, in_std = ckpt["in_mean"], ckpt["in_std"]
             if args.start == "corrected":
                 pred = predict_chunked(model, seqs, train_idx, in_mean, in_std, ckpt["tgt_mean"], ckpt["tgt_std"])
@@ -230,7 +231,6 @@ def main():
                                        readout=readout).to(DEVICE)
             train_concat = np.concatenate([seqs[j] for j in train_idx], axis=0)
             in_mean, in_std = train_concat.mean(0), train_concat.std(0) + 1e-6
-        model.gru.flatten_parameters()  # deepcopy leaves the GRU weights non-contiguous
         return model, in_mean, in_std
 
     def run_loso(seed):
